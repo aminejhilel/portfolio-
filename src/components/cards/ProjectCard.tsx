@@ -22,37 +22,36 @@ export default function ProjectCard({
 }: ProjectProps) {
   return (
     <motion.div
-      whileHover={{ y: -8, scale: 1.01 }}
+      whileHover={{ y: -6 }}
       transition={{ duration: 0.25 }}
-      className="group relative overflow-hidden rounded-2xl p-5 flex flex-col h-full"
+      className="group relative overflow-hidden rounded-[4px] p-5 flex flex-col h-full"
       style={{
-        background: 'rgba(255,255,255,0.03)',
-        border: '1px solid rgba(255,255,255,0.08)',
-        backdropFilter: 'blur(18px)',
-        boxShadow: '0 8px 32px rgba(0,0,0,0.4), inset 0 1px 0 rgba(255,255,255,0.06)',
-        transition: 'box-shadow 0.3s ease',
+        background: 'linear-gradient(180deg, #0d0d10 0%, #070709 100%)',
+        border: '1px solid rgba(255,255,255,0.1)',
+        boxShadow: '0 12px 32px rgba(0,0,0,0.65), inset 0 1px 0 rgba(255,255,255,0.06)',
+        transition: 'box-shadow 0.3s ease, border-color 0.3s ease',
       }}
       onMouseEnter={(e) => {
         (e.currentTarget as HTMLElement).style.boxShadow =
-          '0 0 40px rgba(220,38,38,0.25), 0 8px 32px rgba(0,0,0,0.5), inset 0 1px 0 rgba(255,255,255,0.08)';
-        (e.currentTarget as HTMLElement).style.borderColor = 'rgba(220,38,38,0.4)';
+          '0 16px 40px rgba(220,38,38,0.2), 0 12px 32px rgba(0,0,0,0.75), inset 0 1px 0 rgba(255,255,255,0.08)';
+        (e.currentTarget as HTMLElement).style.borderColor = 'rgba(220,38,38,0.5)';
       }}
       onMouseLeave={(e) => {
         (e.currentTarget as HTMLElement).style.boxShadow =
-          '0 8px 32px rgba(0,0,0,0.4), inset 0 1px 0 rgba(255,255,255,0.06)';
-        (e.currentTarget as HTMLElement).style.borderColor = 'rgba(255,255,255,0.08)';
+          '0 12px 32px rgba(0,0,0,0.65), inset 0 1px 0 rgba(255,255,255,0.06)';
+        (e.currentTarget as HTMLElement).style.borderColor = 'rgba(255,255,255,0.1)';
       }}
     >
-      {/* Subtle gradient top-left highlight */}
+      {/* Subtle top-edge crimson accent */}
       <div
-        className="absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-500 pointer-events-none rounded-2xl"
+        className="absolute top-0 left-0 right-0 h-[2px] opacity-60 group-hover:opacity-100 transition-opacity duration-300 pointer-events-none"
         style={{
-          background: 'radial-gradient(circle at 0% 0%, rgba(220,38,38,0.15) 0%, transparent 60%)',
+          background: 'linear-gradient(90deg, transparent, #dc2626, transparent)',
         }}
       />
 
       {/* Image */}
-      <div className="relative h-48 w-full overflow-hidden rounded-xl mb-5 bg-slate-800/50 shrink-0">
+      <div className="relative h-48 w-full overflow-hidden rounded-[4px] mb-5 bg-[#121216] border border-white/5 shrink-0">
         <img
           src={imageUrl}
           alt={title}
@@ -70,10 +69,10 @@ export default function ProjectCard({
         {techStack.map((tech) => (
           <span
             key={tech}
-            className="px-3 py-1 text-xs font-medium rounded-full"
+            className="px-2.5 py-1 text-xs font-mono font-medium rounded-[4px]"
             style={{
               color: '#fca5a5',
-              background: 'rgba(220,38,38,0.15)',
+              background: '#16090b',
               border: '1px solid rgba(220,38,38,0.4)',
             }}
           >

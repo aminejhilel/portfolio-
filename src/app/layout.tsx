@@ -1,19 +1,33 @@
 import type { Metadata } from "next";
-import { Space_Mono, Orbitron, Dancing_Script } from "next/font/google";
+import { Plus_Jakarta_Sans, Syne, JetBrains_Mono, Dancing_Script, Anton } from "next/font/google";
 import "./globals.css";
 import DotGridBackground from "@/components/DotGridBackground";
 
-const spaceMono = Space_Mono({
-  variable: "--font-space-mono",
+const jakarta = Plus_Jakarta_Sans({
+  variable: "--font-jakarta",
   subsets: ["latin"],
-  weight: ["400", "700"],
+  weight: ["400", "500", "600", "700"],
 });
 
-/* ── Orbitron: futuristic/tech font — parfait pour le thème hacker ── */
-const orbitron = Orbitron({
-  variable: "--font-orbitron",
+/* ── Syne: bold architectural display font for headings ── */
+const syne = Syne({
+  variable: "--font-syne",
   subsets: ["latin"],
-  weight: ["400", "500", "600", "700", "800", "900"],
+  weight: ["600", "700", "800"],
+});
+
+/* ── JetBrains Mono: crisp monospace for tags & technical details ── */
+const jetbrainsMono = JetBrains_Mono({
+  variable: "--font-jetbrains-mono",
+  subsets: ["latin"],
+  weight: ["400", "500", "600"],
+});
+
+/* ── Anton: bold condensed display font for the Hero title ── */
+const anton = Anton({
+  variable: "--font-anton",
+  subsets: ["latin"],
+  weight: "400",
 });
 
 /* ── Dancing Script: elegant cursive font for the logo ── */
@@ -37,7 +51,7 @@ export default function RootLayout({
   return (
     <html
       lang="fr"
-      className={`${spaceMono.variable} ${orbitron.variable} ${dancingScript.variable} h-full antialiased`}
+      className={`${jakarta.variable} ${syne.variable} ${jetbrainsMono.variable} ${dancingScript.variable} ${anton.variable} h-full antialiased`}
     >
       <body className="min-h-full flex flex-col">
         <DotGridBackground>{children}</DotGridBackground>

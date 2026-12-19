@@ -63,7 +63,7 @@ export default function Portfolio() {
   return (
     <section
       id="projects"
-      className="py-24 text-white relative overflow-hidden"
+      className="py-16 sm:py-24 text-white relative overflow-hidden"
       style={{ background: "#000000" }}
     >
       {/* Ambient blobs */}
@@ -72,14 +72,14 @@ export default function Portfolio() {
         <div className="absolute bottom-[5%] left-[-5%] w-[350px] h-[350px] bg-rose-950/20 rounded-full blur-[100px]" />
       </div>
 
-      <div className="max-w-7xl mx-auto px-6 lg:px-12 relative z-10 overflow-hidden w-full">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-12 relative z-10 overflow-hidden w-full">
         {/* Header */}
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.5 }}
-          className="mb-12"
+          className="mb-8 sm:mb-12"
         >
           <div className="flex items-center gap-3 mb-2">
             <span
@@ -87,7 +87,7 @@ export default function Portfolio() {
             >
               04.
             </span>
-            <h2 className="text-2xl md:text-3xl font-bold text-white">Selected Works</h2>
+            <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold text-white tracking-tight">Selected Works</h2>
           </div>
           <div
             className="h-px w-full"
@@ -107,14 +107,14 @@ export default function Portfolio() {
         </motion.div>
 
         {/* Auto-scrolling Infinite Loop */}
-        <div className="pt-4 pb-8 -mx-4 md:-mx-8">
+        <div className="pt-4 pb-8 -mx-2 sm:-mx-4 md:-mx-8">
           <InfiniteLoop
             items={MOCK_PROJECTS}
             speed={40}
-            gap={32}
+            gap={24}
             pauseOnHover={true}
             renderItem={(project) => (
-              <div className="w-[300px] md:w-[400px] h-full flex items-stretch">
+              <div className="w-[270px] sm:w-[320px] md:w-[400px] h-full flex items-stretch">
                 <ProjectCard {...project} />
               </div>
             )}

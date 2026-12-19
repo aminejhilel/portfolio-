@@ -8,20 +8,20 @@ const Lanyard = dynamic(() => import("@/components/Lanyard"), { ssr: false });
 
 export default function About() {
   return (
-    <section id="about" className="py-24 text-white relative overflow-hidden" style={{ background: '#000000' }}>
+    <section id="about" className="py-16 sm:py-24 text-white relative overflow-hidden" style={{ background: '#000000' }}>
       {/* Decorative blobs in Dark Red */}
       <div className="absolute inset-0 pointer-events-none">
         <div className="absolute top-[20%] left-[-8%] w-[480px] h-[480px] bg-red-950/20 rounded-full blur-[130px]" />
         <div className="absolute bottom-[10%] right-[-5%] w-[350px] h-[350px] bg-rose-950/20 rounded-full blur-[110px]" />
       </div>
 
-      <div className="max-w-7xl mx-auto px-6 lg:px-12 relative z-10">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-12 relative z-10">
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.5 }}
-          className="mb-16 w-full"
+          className="mb-10 sm:mb-16 w-full"
         >
           <div className="flex items-center gap-3 mb-2">
             <span
@@ -30,7 +30,7 @@ export default function About() {
             >
               01.
             </span>
-            <h2 className="text-2xl md:text-3xl font-bold text-white">À propos de Moi</h2>
+            <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold text-white tracking-tight">À propos de Moi</h2>
           </div>
           <div
             className="h-px w-full"
@@ -41,7 +41,7 @@ export default function About() {
           />
         </motion.div>
 
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-12 items-center">
           {/* Text Content */}
           <motion.div
             initial={{ opacity: 0, x: -30 }}
@@ -49,29 +49,29 @@ export default function About() {
             viewport={{ once: true }}
             transition={{ duration: 0.6, delay: 0.2 }}
           >
-            <h3 className="text-2xl md:text-3xl font-semibold mb-6">
+            <h3 className="text-xl sm:text-2xl md:text-3xl font-semibold mb-4 sm:mb-6">
               Développeur Full-Stack &amp; Designer UI/UX
             </h3>
-            <p className="text-slate-400 text-lg leading-relaxed mb-6">
+            <p className="text-slate-400 text-base sm:text-lg leading-relaxed mb-4 sm:mb-6">
               Je suis Amine Jhilel, passionné par la création d&apos;expériences numériques immersives. Mon approche combine une expertise technique solide avec une sensibilité aiguë pour le design.
             </p>
-            <p className="text-slate-400 text-lg leading-relaxed mb-8">
+            <p className="text-slate-400 text-base sm:text-lg leading-relaxed mb-6 sm:mb-8">
               Que ce soit pour concevoir une architecture backend complexe ou pour peaufiner les micro-interactions d&apos;une interface utilisateur, je m&apos;efforce toujours de livrer des produits de haute qualité.
             </p>
 
-            <div className="flex gap-4">
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 sm:gap-4 max-w-md">
               {/* Expérience badge */}
               <div
-                className="flex items-center gap-3 px-4 py-3 rounded-2xl"
+                className="flex items-center gap-3 px-4 py-3 rounded-[4px]"
                 style={{
-                  background: 'rgba(220,38,38,0.08)',
-                  border: '1px solid rgba(220,38,38,0.3)',
-                  backdropFilter: 'blur(10px)',
+                  background: '#0b0b0e',
+                  border: '1px solid rgba(220,38,38,0.35)',
+                  boxShadow: '0 8px 24px rgba(0,0,0,0.6)',
                 }}
               >
                 <div
-                  className="w-10 h-10 rounded-xl flex items-center justify-center"
-                  style={{ background: 'rgba(220,38,38,0.15)', border: '1px solid rgba(220,38,38,0.35)' }}
+                  className="w-10 h-10 rounded-[4px] flex items-center justify-center"
+                  style={{ background: '#160a0c', border: '1px solid rgba(220,38,38,0.4)' }}
                 >
                   <User className="w-5 h-5 text-red-400" />
                 </div>
@@ -83,16 +83,16 @@ export default function About() {
 
               {/* Projets badge */}
               <div
-                className="flex items-center gap-3 px-4 py-3 rounded-2xl"
+                className="flex items-center gap-3 px-4 py-3 rounded-[4px]"
                 style={{
-                  background: 'rgba(220,38,38,0.08)',
-                  border: '1px solid rgba(220,38,38,0.3)',
-                  backdropFilter: 'blur(10px)',
+                  background: '#0b0b0e',
+                  border: '1px solid rgba(220,38,38,0.35)',
+                  boxShadow: '0 8px 24px rgba(0,0,0,0.6)',
                 }}
               >
                 <div
-                  className="w-10 h-10 rounded-xl flex items-center justify-center"
-                  style={{ background: 'rgba(220,38,38,0.15)', border: '1px solid rgba(220,38,38,0.35)' }}
+                  className="w-10 h-10 rounded-[4px] flex items-center justify-center"
+                  style={{ background: '#160a0c', border: '1px solid rgba(220,38,38,0.4)' }}
                 >
                   <Zap className="w-5 h-5 text-red-400" />
                 </div>
@@ -110,8 +110,7 @@ export default function About() {
             whileInView={{ opacity: 1, scale: 1 }}
             viewport={{ once: true }}
             transition={{ duration: 0.7, delay: 0.3, ease: [0.22, 1, 0.36, 1] }}
-            className="flex justify-center lg:justify-end mt-4 lg:mt-0 relative"
-            style={{ height: '520px', width: '100%', maxWidth: '360px', marginLeft: 'auto' }}
+            className="flex justify-center lg:justify-end mt-2 lg:mt-0 relative h-[380px] sm:h-[440px] lg:h-[520px] w-full max-w-[320px] sm:max-w-[360px] mx-auto lg:ml-auto lg:mr-0"
           >
             <Lanyard
               frontImage="/amine-profile.jpg"

@@ -3,92 +3,135 @@
 import { motion } from "framer-motion";
 import dynamic from "next/dynamic";
 import ShimmerButton from "../ui/ShimmerButton";
-import { GraduationCap } from "lucide-react";
+import { ArrowRight, GraduationCap, Sparkles } from "lucide-react";
 
-const AeroShards = dynamic(() => import("../AeroShards"), { ssr: false });
+const ParticleRays = dynamic(() => import("../ParticleRays"), { ssr: false });
 const DepthText = dynamic(() => import("../DepthText"), { ssr: false });
+
+const TECH_HIGHLIGHTS = ["Next.js", "React", "TypeScript", "UI / UX"];
 
 export default function Hero() {
   return (
     <section
       id="hero"
-      className="relative min-h-screen w-full flex flex-col items-center justify-center overflow-hidden text-white px-6"
-      style={{ paddingTop: "80px", background: "#000000" }}
+      className="relative min-h-screen w-full flex flex-col items-center justify-center overflow-hidden text-white px-4 sm:px-6 pt-24 pb-20 sm:pt-28 sm:pb-20"
+      style={{ background: "#030102" }}
     >
-      {/* AeroShards animated 3D background in Blue */}
-      <div className="absolute inset-0 pointer-events-none" style={{ opacity: 0.9 }}>
-        <AeroShards
-          shardColor="#1e3fd8"
-          accentColor="#38bdf8"
-          backgroundColor="transparent"
-          placement="full"
-          material="glass"
-          count={1200}
-          shardSize={1}
-          speed={0.8}
-          glow={0.45}
-          grain={0.05}
-          mouseInteraction={true}
-          mouseStrength={0.7}
-          markers="plus"
-          pulseOnClick={true}
-          holdToGather={true}
-          parallax={0.6}
-          onError={(e) => console.warn("AeroShards WebGPU:", e)}
+      {/* ParticleRays WebGL2 volumetric light & dust background */}
+      <div className="absolute inset-0 pointer-events-none">
+        <ParticleRays
+          color="#dc2626"
+          particleColor="#ff9270"
+          intensity={1.12}
+          spread={1.15}
+          length={1.08}
+          originX={0.5}
+          rayCount={12}
+          particleCount={16500}
+          particleSize={1}
+          speed={0.9}
+          sparkle={1.15}
+          hoverRadius={0.18}
+          rippleStrength={1}
+          intro={true}
+          introDuration={1.6}
         />
       </div>
 
-      {/* Dark vignette overlay so text stays readable */}
+      {/* Atmospheric vignette & seamless bottom transition */}
       <div
         className="absolute inset-0 pointer-events-none"
         style={{
           background:
-            "radial-gradient(ellipse 80% 60% at 50% 50%, transparent 30%, rgba(0,0,0,0.85) 100%)",
+            "radial-gradient(ellipse 75% 60% at 50% 42%, transparent 25%, rgba(0,0,0,0.78) 100%)",
+        }}
+      />
+      <div
+        className="absolute inset-x-0 bottom-0 h-40 pointer-events-none"
+        style={{
+          background: "linear-gradient(to bottom, transparent 0%, #000000 100%)",
         }}
       />
 
       <motion.div
-        className="relative z-10 w-full flex flex-col items-center justify-center text-center max-w-4xl mx-auto"
-        style={{ gap: "1.5rem" }}
-        initial={{ opacity: 0, y: 30 }}
+        className="relative z-10 w-full flex flex-col items-center justify-center text-center max-w-4xl mx-auto gap-4 sm:gap-6"
+        initial={{ opacity: 0, y: 28 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.9, ease: [0.22, 1, 0.36, 1] }}
       >
-        {/* Badge */}
+        {/* Status / Education Badge */}
         <motion.div
-          initial={{ opacity: 0, scale: 0.9 }}
+          className="hidden md:block"
+          initial={{ opacity: 0, scale: 0.92 }}
           animate={{ opacity: 1, scale: 1 }}
           transition={{ duration: 0.6, delay: 0.1 }}
         >
-          <span
-            className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full text-xs font-semibold tracking-wide"
+          <div
+            className="relative inline-flex items-center rounded-[4px] overflow-hidden text-xs font-mono tracking-wide"
             style={{
-              background: "rgba(220,38,38,0.12)",
-              border: "1px solid rgba(220,38,38,0.35)",
-              color: "#fca5a5",
-              boxShadow: "0 0 15px rgba(220,38,38,0.15)",
+              background: "linear-gradient(180deg, #131115 0%, #09080a 100%)",
+              border: "1px solid rgba(255, 255, 255, 0.12)",
+              boxShadow:
+                "0 10px 28px rgba(0, 0, 0, 0.75), inset 0 1px 0 rgba(255, 255, 255, 0.06)",
             }}
           >
-            <GraduationCap className="w-3.5 h-3.5 text-red-400" />
-            Aujourd&apos;hui étudiant en Licence à SupMTI
-          </span>
+            {/* Top crimson specular edge */}
+            <div
+              className="absolute top-0 left-0 right-0 h-[1.5px] pointer-events-none"
+              style={{
+                background:
+                  "linear-gradient(90deg, #ef4444 0%, rgba(220,38,38,0.4) 55%, transparent 100%)",
+              }}
+            />
+
+            {/* Left icon + live indicator segment */}
+            <span
+              className="inline-flex items-center gap-2 px-2.5 py-1.5"
+              style={{
+                background: "#190a0d",
+                borderRight: "1px solid rgba(255, 255, 255, 0.1)",
+              }}
+            >
+              <span className="relative flex h-2 w-2">
+                <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-red-400 opacity-75" />
+                <span className="relative inline-flex rounded-full h-2 w-2 bg-red-500" />
+              </span>
+              <GraduationCap className="w-3.5 h-3.5 text-red-400" />
+            </span>
+
+            {/* Right label segment */}
+            <span className="px-3.5 py-1.5 text-zinc-300">
+              Étudiant en Licence à{" "}
+              <span className="text-white font-semibold">SupMTI</span>
+            </span>
+          </div>
         </motion.div>
 
-        {/* Name */}
+        {/* Main 3D Display Name */}
         <motion.div
-          className="relative w-full max-w-4xl flex items-center justify-center my-2 select-none"
+          className="relative w-full max-w-4xl flex items-center justify-center my-1 select-none"
+          style={{ fontFamily: "var(--font-anton), sans-serif" }}
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.8, delay: 0.2 }}
         >
+          {/* Subtle ambient glow behind the title */}
+          <div
+            className="absolute inset-x-12 top-1/2 -translate-y-1/2 h-28 rounded-full blur-3xl pointer-events-none opacity-45"
+            style={{
+              background:
+                "radial-gradient(circle, rgba(220,38,38,0.45) 0%, transparent 70%)",
+            }}
+          />
           <DepthText
-            text="Amine Jhilel"
+            text="AMINE JHILEL"
             layers={30}
             depth={2.2}
             faceColor="#ffffff"
             depthColor="#dc2626"
-            fontSize="clamp(2.5rem, 6.5vw, 5.2rem)"
-            fontWeight={900}
+            fontSize="clamp(2.5rem, 10vw, 6.8rem)"
+            fontWeight={400}
+            style={{ fontFamily: "var(--font-anton), sans-serif", letterSpacing: "0.04em" }}
             tilt={8}
             autoOrbit={true}
             orbitSpeed={0.3}
@@ -99,76 +142,117 @@ export default function Hero() {
           />
         </motion.div>
 
-        {/* Subtitle */}
-        <motion.p
-          className="text-sm sm:text-base md:text-lg tracking-[0.2em] uppercase font-light"
-          style={{ color: "#9ca3af" }}
+        {/* Role Subtitle */}
+        <motion.div
+          className="flex flex-wrap items-center justify-center gap-3 text-xs sm:text-sm md:text-base tracking-[0.22em] uppercase font-medium"
           initial={{ opacity: 0, y: 10 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.8, delay: 0.35 }}
         >
-          Full Stack Developer &amp;{" "}
-          <span className="text-red-500 font-medium">UI &amp; UX Designer</span>
-        </motion.p>
+          <span className="text-zinc-300">Full-Stack Developer</span>
+          <span className="text-red-500/80">•</span>
+          <span className="inline-flex items-center gap-1.5 text-red-400 font-semibold">
+            <Sparkles className="w-3.5 h-3.5 text-red-400" />
+            UI &amp; UX Designer
+          </span>
+        </motion.div>
 
-        {/* Divider */}
+        {/* Hairline Gradient Divider */}
         <motion.div
-          className="w-16 h-px"
-          style={{ background: "linear-gradient(90deg, transparent, rgba(220,38,38,0.7), transparent)" }}
+          className="w-24 h-px"
+          style={{
+            background:
+              "linear-gradient(90deg, transparent, rgba(239,68,68,0.75), transparent)",
+          }}
           initial={{ opacity: 0, scaleX: 0 }}
           animate={{ opacity: 1, scaleX: 1 }}
-          transition={{ duration: 0.6, delay: 0.5 }}
+          transition={{ duration: 0.6, delay: 0.48 }}
         />
 
         {/* Description */}
         <motion.p
-          className="text-sm sm:text-base md:text-lg leading-relaxed max-w-2xl text-slate-400"
+          className="text-sm sm:text-base md:text-lg leading-relaxed max-w-2xl text-zinc-300/90 font-normal"
           initial={{ opacity: 0, y: 10 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.8, delay: 0.55 }}
         >
-          <span className="text-white font-semibold">Développement web &amp; Design.</span>{" "}
-          Aujourd&apos;hui étudiant en <span className="text-red-400 font-medium">Licence à SupMTI</span>, je conçois des solutions numériques modernes, performantes et adaptées à tous vos besoins.
+          <span className="text-white font-semibold">
+            Développement web &amp; Design d&apos;interfaces.
+          </span>{" "}
+          Je conçois des expériences numériques modernes, rapides et soignées — de
+          l&apos;architecture back-end aux micro-interactions front-end.
         </motion.p>
 
-        {/* CTA */}
+        {/* CTA Buttons */}
         <motion.div
-          className="flex flex-col sm:flex-row gap-4 pt-2"
+          className="flex flex-col sm:flex-row items-stretch sm:items-center justify-center gap-3 sm:gap-4 pt-2 w-full sm:w-auto max-w-xs sm:max-w-none"
           initial={{ opacity: 0, y: 10 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8, delay: 0.7 }}
+          transition={{ duration: 0.8, delay: 0.68 }}
         >
-          <ShimmerButton href="#projects" isPrimary={true}>
-            Découvrir mes projets
+          <ShimmerButton href="#projects" isPrimary={true} className="w-full sm:w-auto">
+            <span className="inline-flex items-center gap-2">
+              Découvrir mes projets
+              <ArrowRight className="w-4 h-4 transition-transform duration-300 group-hover:translate-x-1" />
+            </span>
           </ShimmerButton>
           <a
             href="#about"
-            className="px-6 py-3 rounded-xl text-sm font-semibold transition-all duration-300 hover:bg-white/5"
+            className="w-full sm:w-auto px-7 py-3 rounded-[4px] text-sm font-semibold text-zinc-200 transition-all duration-300 hover:text-white hover:border-red-500/60 hover:bg-[#160a0c] text-center"
             style={{
-              border: "1px solid rgba(255,255,255,0.1)",
-              color: "#9ca3af",
+              background: "#0c0c0f",
+              border: "1px solid rgba(255, 255, 255, 0.14)",
+              boxShadow: "0 4px 16px rgba(0, 0, 0, 0.5)",
             }}
           >
             En savoir plus →
           </a>
         </motion.div>
+
+        {/* Tech Stack Pills */}
+        <motion.div
+          className="flex flex-wrap items-center justify-center gap-2 pt-3"
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          transition={{ duration: 0.8, delay: 0.85 }}
+        >
+          {TECH_HIGHLIGHTS.map((tech) => (
+            <span
+              key={tech}
+              className="px-3 py-1 rounded-[4px] text-[11px] font-mono tracking-wider text-zinc-300"
+              style={{
+                background: "#0b0b0e",
+                border: "1px solid rgba(255, 255, 255, 0.1)",
+              }}
+            >
+              {tech}
+            </span>
+          ))}
+        </motion.div>
       </motion.div>
 
-      {/* Scroll indicator */}
-      <motion.div
-        className="absolute bottom-8 left-1/2 -translate-x-1/2 flex flex-col items-center gap-1"
+      {/* Scroll Indicator */}
+      <motion.a
+        href="#about"
+        aria-label="Défiler vers la section À propos"
+        className="absolute bottom-7 left-1/2 -translate-x-1/2 z-10 flex flex-col items-center gap-1.5 group"
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}
-        transition={{ duration: 1, delay: 1.2 }}
+        transition={{ duration: 1, delay: 1.15 }}
       >
-        <span className="text-xs tracking-widest uppercase" style={{ color: "#4b5563" }}>Scroll</span>
+        <span className="text-[10px] font-mono tracking-[0.25em] uppercase text-zinc-500 group-hover:text-red-400 transition-colors">
+          Scroll
+        </span>
         <motion.div
-          className="w-px h-8"
-          style={{ background: "linear-gradient(to bottom, rgba(220,38,38,0.6), transparent)" }}
-          animate={{ scaleY: [1, 0.5, 1] }}
+          className="w-px h-7"
+          style={{
+            background:
+              "linear-gradient(to bottom, rgba(239,68,68,0.7), transparent)",
+          }}
+          animate={{ scaleY: [1, 0.45, 1], opacity: [0.85, 0.4, 0.85] }}
           transition={{ duration: 1.8, repeat: Infinity, ease: "easeInOut" }}
         />
-      </motion.div>
+      </motion.a>
     </section>
   );
 }

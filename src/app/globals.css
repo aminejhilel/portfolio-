@@ -13,8 +13,9 @@ html {
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-space-mono);
-  --font-mono: var(--font-space-mono);
+  --font-sans: var(--font-jakarta);
+  --font-display: var(--font-syne);
+  --font-mono: var(--font-jetbrains-mono);
 }
 
 @media (prefers-color-scheme: dark) {
@@ -28,12 +29,12 @@ html {
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: var(--font-space-mono), monospace;
+  font-family: var(--font-jakarta), system-ui, -apple-system, sans-serif;
 }
 
 h1, h2, h3, h4, h5, h6 {
-  font-family: var(--font-space-mono), monospace;
-  letter-spacing: -0.02em;
+  font-family: var(--font-syne), var(--font-jakarta), sans-serif;
+  letter-spacing: -0.025em;
   font-weight: 700;
 }
 

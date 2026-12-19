@@ -1,5 +1,6 @@
 import Hero from "@/components/sections/Hero";
 import Navbar from "@/components/layout/Navbar";
+import SideWatermarks from "@/components/SideWatermarks";
 import dynamic from "next/dynamic";
 
 // Lazy-load heavy sections — only load when needed
@@ -16,6 +17,7 @@ export default function Home() {
       <Hero />
 
       <div className="relative w-full">
+        <SideWatermarks />
         <About />
         <AboutSkills />
         <Journey />

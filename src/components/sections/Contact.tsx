@@ -47,7 +47,7 @@ export default function Contact() {
   return (
     <section
       id="contact"
-      className="py-24 text-white relative overflow-hidden"
+      className="py-16 sm:py-24 text-white relative overflow-hidden"
       style={{ background: "#000000" }}
     >
       {/* Ambient blobs */}
@@ -56,7 +56,7 @@ export default function Contact() {
         <div className="absolute bottom-[0%] left-[30%] w-[300px] h-[300px] bg-rose-950/20 rounded-full blur-[100px]" />
       </div>
 
-      <div className="max-w-7xl mx-auto px-6 lg:px-12 relative z-10 w-full">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-12 relative z-10 w-full">
         {/* Section label */}
         <motion.div
           initial={{ opacity: 0, y: 20 }}
@@ -71,7 +71,7 @@ export default function Contact() {
             >
               05.
             </span>
-            <h2 className="text-2xl font-bold text-white">Contact</h2>
+            <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold text-white tracking-tight">Contact</h2>
           </div>
           <div
             className="h-px w-full"
@@ -86,20 +86,24 @@ export default function Contact() {
         </motion.div>
       </div>
 
-      <div className="max-w-3xl mx-auto px-4 relative z-10 mt-8">
+      <div className="max-w-3xl mx-auto px-4 relative z-10 mt-6 sm:mt-8">
         {/* Contact Info Card */}
         <motion.div
           initial={{ opacity: 0, y: 30 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.5, delay: 0.1 }}
-          className="rounded-2xl p-8 mb-5"
+          className="rounded-[4px] p-5 sm:p-8 mb-5 relative overflow-hidden"
           style={{
-            background: "rgba(255,255,255,0.04)",
-            border: "1px solid rgba(255,255,255,0.08)",
-            backdropFilter: "blur(20px)",
+            background: "linear-gradient(180deg, #0d0d10 0%, #070709 100%)",
+            border: "1px solid rgba(255,255,255,0.1)",
+            boxShadow: "0 16px 40px rgba(0,0,0,0.7)",
           }}
         >
+          <div
+            className="absolute top-0 left-0 right-0 h-[2px]"
+            style={{ background: "linear-gradient(90deg, transparent, rgba(220,38,38,0.6), transparent)" }}
+          />
           <h3 className="text-lg font-semibold text-white text-center mb-6">
             Informations de contact
           </h3>
@@ -113,39 +117,39 @@ export default function Contact() {
                 whileInView={{ opacity: 1, x: 0 }}
                 viewport={{ once: true }}
                 transition={{ duration: 0.4, delay: 0.15 + i * 0.1 }}
-                whileHover={{ scale: 1.02 }}
-                className="flex items-center gap-4 rounded-xl px-5 py-4 transition-all duration-200"
+                whileHover={{ y: -2 }}
+                className="flex items-center gap-4 rounded-[4px] px-5 py-4 transition-all duration-200"
                 style={{
-                  background: "rgba(255,255,255,0.04)",
-                  border: "1px solid rgba(255,255,255,0.07)",
+                  background: "#121216",
+                  border: "1px solid rgba(255,255,255,0.09)",
                   textDecoration: "none",
                 }}
                 onMouseEnter={(e) => {
-                  e.currentTarget.style.borderColor = "rgba(220,38,38,0.35)";
-                  e.currentTarget.style.background = "rgba(220,38,38,0.08)";
+                  e.currentTarget.style.borderColor = "rgba(220,38,38,0.45)";
+                  e.currentTarget.style.background = "#170b0d";
                 }}
                 onMouseLeave={(e) => {
-                  e.currentTarget.style.borderColor = "rgba(255,255,255,0.07)";
-                  e.currentTarget.style.background = "rgba(255,255,255,0.04)";
+                  e.currentTarget.style.borderColor = "rgba(255,255,255,0.09)";
+                  e.currentTarget.style.background = "#121216";
                 }}
               >
                 <div
-                  className="w-10 h-10 rounded-lg flex items-center justify-center flex-shrink-0"
+                  className="w-10 h-10 rounded-[4px] flex items-center justify-center flex-shrink-0"
                   style={{
-                    background: "rgba(220,38,38,0.15)",
-                    border: "1px solid rgba(220,38,38,0.35)",
+                    background: "#1c0b0e",
+                    border: "1px solid rgba(220,38,38,0.4)",
                   }}
                 >
                   <item.icon className="w-5 h-5 text-red-400" />
                 </div>
-                <div>
+                <div className="min-w-0">
                   <p
                     className="text-xs font-semibold tracking-widest mb-0.5"
                     style={{ color: "rgba(255,255,255,0.4)" }}
                   >
                     {item.label}
                   </p>
-                  <p className="text-white font-semibold text-sm">
+                  <p className="text-white font-semibold text-sm break-all sm:break-normal">
                     {item.value}
                   </p>
                 </div>
@@ -172,20 +176,21 @@ export default function Contact() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ duration: 0.4, delay: 0.35 + i * 0.1 }}
-              whileHover={{ scale: 1.04 }}
-              className="flex flex-col items-center justify-center gap-3 rounded-2xl py-6 transition-all duration-200"
+              whileHover={{ y: -2 }}
+              className="flex flex-col items-center justify-center gap-3 rounded-[4px] py-6 transition-all duration-200"
               style={{
-                background: "rgba(255,255,255,0.04)",
-                border: "1px solid rgba(255,255,255,0.08)",
+                background: "linear-gradient(180deg, #0d0d10 0%, #070709 100%)",
+                border: "1px solid rgba(255,255,255,0.1)",
+                boxShadow: "0 8px 24px rgba(0,0,0,0.6)",
                 textDecoration: "none",
               }}
               onMouseEnter={(e) => {
-                e.currentTarget.style.borderColor = "rgba(220,38,38,0.4)";
-                e.currentTarget.style.background = "rgba(220,38,38,0.08)";
+                e.currentTarget.style.borderColor = "rgba(220,38,38,0.45)";
+                e.currentTarget.style.background = "#160a0c";
               }}
               onMouseLeave={(e) => {
-                e.currentTarget.style.borderColor = "rgba(255,255,255,0.08)";
-                e.currentTarget.style.background = "rgba(255,255,255,0.04)";
+                e.currentTarget.style.borderColor = "rgba(255,255,255,0.1)";
+                e.currentTarget.style.background = "linear-gradient(180deg, #0d0d10 0%, #070709 100%)";
               }}
             >
               <social.icon className="w-7 h-7 text-slate-300" />

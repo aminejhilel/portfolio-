@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState } from "react";
+import React from "react";
 import {
   SiHtml5, SiCss, SiTailwindcss, SiJavascript, SiReact, SiNextdotjs,
   SiPhp, SiPython, SiLaravel, SiMysql, SiSqlite,
@@ -78,8 +78,6 @@ export default function SkillOrb({
   iconBg: string;
   iconBorder: string;
 }) {
-  const [hoveredId, setHoveredId] = useState<number | null>(null);
-
   const radius = 115;
   const centralIconRadius = 38;
   const svgSize = 290;
@@ -110,15 +108,12 @@ export default function SkillOrb({
             const y1 = svgCenter + centralIconRadius * Math.sin(angle);
             const x2 = svgCenter + (radius - 38) * Math.cos(angle);
             const y2 = svgCenter + (radius - 38) * Math.sin(angle);
-            const hovered = hoveredId === i;
-            const techColor = TECH_ICONS[skill.name]?.color ?? "#dc2626";
             return (
               <line
                 key={i}
                 x1={x1} y1={y1} x2={x2} y2={y2}
-                stroke={hovered ? techColor : "rgba(255,255,255,0.12)"}
-                strokeWidth={hovered ? 2 : 1}
-                className="transition-all duration-300"
+                stroke="rgba(255,255,255,0.12)"
+                strokeWidth={1}
               />
             );
           })}
@@ -126,7 +121,7 @@ export default function SkillOrb({
 
         {/* Central Icon */}
         <div
-          className="absolute z-10 breathing-glow-red rounded-2xl"
+          className="absolute z-10 breathing-glow-red rounded-[4px]"
           style={{
             left: "50%", top: "50%",
             transform: "translate(-50%, -50%)",
@@ -145,7 +140,6 @@ export default function SkillOrb({
           const angle = (-90 + i * (360 / skills.length)) * (Math.PI / 180);
           const x = svgCenter + radius * Math.cos(angle);
           const y = svgCenter + radius * Math.sin(angle);
-          const hovered = hoveredId === i;
           const tech = TECH_ICONS[skill.name];
           const techColor = tech?.color ?? "#dc2626";
 
@@ -154,23 +148,15 @@ export default function SkillOrb({
               key={i}
               className="absolute z-20 cursor-default"
               style={{ left: x, top: y }}
-              onMouseEnter={() => setHoveredId(i)}
-              onMouseLeave={() => setHoveredId(null)}
             >
               <div
-                className={`float-orb flex flex-col items-center justify-center gap-1 rounded-xl px-2 py-2 transition-all duration-300 ${hovered ? "scale-110" : ""}`}
+                className="float-orb flex flex-col items-center justify-center gap-1 rounded-[4px] px-2 py-2"
                 style={{
-                  transform: hovered
-                    ? "translate(-50%,-50%) scale(1.12)"
-                    : "translate(-50%,-50%)",
+                  transform: "translate(-50%,-50%)",
                   width: 72,
-                  background: hovered ? "rgba(0,0,0,0.95)" : "rgba(10,10,10,0.85)",
-                  border: hovered
-                    ? `1.5px solid ${techColor}`
-                    : "1px solid rgba(255,255,255,0.1)",
-                  boxShadow: hovered
-                    ? `0 0 18px 4px ${techColor}44`
-                    : "none",
+                  background: "rgba(10,10,10,0.85)",
+                  border: "1px solid rgba(255,255,255,0.1)",
+                  boxShadow: "none",
                   animationDelay: `${i * 0.25}s`,
                 }}
               >
@@ -180,7 +166,7 @@ export default function SkillOrb({
                 <span
                   className="text-center leading-none font-medium"
                   style={{
-                    color: hovered ? techColor : "rgba(255,255,255,0.75)",
+                    color: "rgba(255,255,255,0.75)",
                     fontSize: "9px",
                     whiteSpace: "nowrap",
                   }}

@@ -30,11 +30,11 @@ export default function ShimmerButton({ href, children, className = "", isPrimar
       <style>{customCss}</style>
       <motion.a
         href={href}
-        className={`relative inline-flex items-center justify-center p-[1.5px] rounded-full overflow-hidden group ${
+        className={`relative inline-flex items-center justify-center p-[1.5px] rounded-[4px] overflow-hidden group ${
           isPrimary ? "bg-red-950/40" : "bg-red-950/20"
         }`}
-        whileHover={{ scale: 1.05 }}
-        whileTap={{ scale: 0.95 }}
+        whileHover={{ scale: 1.03 }}
+        whileTap={{ scale: 0.97 }}
       >
         <div
           className="absolute inset-0"
@@ -44,13 +44,13 @@ export default function ShimmerButton({ href, children, className = "", isPrimar
           }}
         />
         <span
-          className={`relative z-10 inline-flex items-center justify-center w-full h-full px-8 py-3 rounded-full transition-colors duration-300 font-bold ${
+          className={`relative z-10 inline-flex items-center justify-center w-full h-full px-8 py-3 rounded-[4px] transition-colors duration-300 font-bold ${
             isPrimary 
-              ? "text-white bg-[#5c0a0a] group-hover:bg-[#881010]" 
-              : "text-[#fca5a5] bg-black group-hover:bg-[#1f0505]"
+              ? "text-white bg-[#7f1d1d] group-hover:bg-[#991b1b]" 
+              : "text-[#fca5a5] bg-[#0a0a0c] group-hover:bg-[#160808]"
           }`}
           style={{
-            boxShadow: isPrimary ? "0 0 20px rgba(220,38,38,0.3)" : "none"
+            boxShadow: isPrimary ? "0 8px 24px rgba(220,38,38,0.35)" : "none"
           }}
         >
           {children}

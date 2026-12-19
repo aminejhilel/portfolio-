@@ -404,7 +404,7 @@ export default function Journey() {
 
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-6">
             <div>
-              <h2 className="text-3xl md:text-5xl font-black text-white tracking-tight">
+              <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold text-white tracking-tight">
                 Mon Parcours & <span className="text-transparent bg-clip-text bg-gradient-to-r from-red-500 via-rose-400 to-red-300">Expériences</span>
               </h2>
               <p className="text-slate-400 mt-3 text-base max-w-2xl leading-relaxed">

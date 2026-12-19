@@ -50,23 +50,21 @@ export default function Navbar() {
         isScrolled ? "py-3" : "bg-transparent py-6"
       }`}
       style={isScrolled ? {
-        background: "rgba(0,0,0,0.88)",
-        backdropFilter: "blur(20px)",
-        borderBottom: "1px solid rgba(220,38,38,0.25)",
-        boxShadow: "0 4px 30px rgba(0,0,0,0.7), 0 0 35px rgba(220,38,38,0.12)",
+        background: "#070709",
+        borderBottom: "1px solid rgba(220,38,38,0.35)",
+        boxShadow: "0 8px 30px rgba(0,0,0,0.85)",
       } : {}}
     >
-      <div className="max-w-7xl mx-auto px-6 md:px-12 flex justify-between items-center">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 md:px-12 flex justify-between items-center">
         {/* Logo */}
         <Link href="/" className="group flex items-center">
           <span
-            className="font-bold tracking-tight transition-colors"
-            style={{ 
-              color: "#dc2626", 
+            className="font-bold tracking-tight transition-colors text-[1.65rem] sm:text-[2rem]"
+            style={{
+              color: "#dc2626",
               fontFamily: "var(--font-dancing), cursive",
-              fontSize: "2rem",
               lineHeight: 1,
-              textShadow: "0 0 20px rgba(220,38,38,0.4)"
+              textShadow: "0 0 20px rgba(220,38,38,0.4)",
             }}
           >
             Amine.J
@@ -107,23 +105,23 @@ export default function Navbar() {
               download="cv_amine_jhilel.pdf"
               target="_blank"
               rel="noopener noreferrer"
-              className="px-4 py-2 rounded-lg text-sm font-bold transition-all duration-300 hover:bg-white/5"
+              className="px-4 py-2 rounded-[4px] text-sm font-bold transition-all duration-300 hover:bg-[#140a0c]"
               style={{
                 color: "#fca5a5",
-                border: "1px solid rgba(239,68,68,0.3)",
+                background: "#0b0b0e",
+                border: "1px solid rgba(239,68,68,0.35)",
               }}
             >
               Télécharger CV
             </a>
             <a
               href="#contact"
-              className="px-5 py-2 rounded-lg text-sm font-bold transition-all duration-300 hover:scale-105"
+              className="px-5 py-2 rounded-[4px] text-sm font-bold transition-all duration-300 hover:bg-[#991b1b]"
               style={{
-                background: "rgba(220,38,38,0.15)",
-                border: "1px solid rgba(220,38,38,0.5)",
-                backdropFilter: "blur(12px)",
+                background: "#7f1d1d",
+                border: "1px solid rgba(239,68,68,0.6)",
                 color: "#ffffff",
-                boxShadow: "0 0 18px rgba(220,38,38,0.3)",
+                boxShadow: "0 4px 16px rgba(220,38,38,0.28)",
               }}
             >
               Hire Me
@@ -133,7 +131,9 @@ export default function Navbar() {
 
         {/* Mobile Menu Button */}
         <button
-          className="md:hidden hover:text-white transition-colors"
+          type="button"
+          aria-label={isMobileMenuOpen ? "Fermer le menu" : "Ouvrir le menu"}
+          className="md:hidden p-2 -mr-2 rounded-[4px] hover:text-white transition-colors"
           style={{ color: "#ef4444" }}
           onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
         >
@@ -146,11 +146,10 @@ export default function Navbar() {
         <motion.div
           initial={{ opacity: 0, y: -20 }}
           animate={{ opacity: 1, y: 0 }}
-          className="md:hidden absolute top-full left-0 right-0 shadow-2xl p-6 flex flex-col gap-4"
+          className="md:hidden absolute top-full left-0 right-0 shadow-2xl p-5 sm:p-6 flex flex-col gap-3"
           style={{
-            background: "rgba(0,0,0,0.96)",
-            backdropFilter: "blur(20px)",
-            borderBottom: "1px solid rgba(220,38,38,0.25)",
+            background: "#070709",
+            borderBottom: "1px solid rgba(220,38,38,0.35)",
           }}
         >
           {navLinks.map((link) => (
@@ -158,7 +157,7 @@ export default function Navbar() {
               key={link.name}
               href={link.href}
               onClick={() => setIsMobileMenuOpen(false)}
-              className="font-medium py-2 border-b transition-colors"
+              className="font-medium py-2.5 border-b transition-colors text-sm"
               style={{
                 borderColor: "rgba(220,38,38,0.15)",
                 color: activeSection === link.id ? "#ef4444" : "#9ca3af",
@@ -167,17 +166,34 @@ export default function Navbar() {
               {link.name}
             </Link>
           ))}
-          <a
-            href="/cv_amine_jhilel.pdf"
-            download="cv_amine_jhilel.pdf"
-            target="_blank"
-            rel="noopener noreferrer"
-            onClick={() => setIsMobileMenuOpen(false)}
-            className="font-medium py-2 transition-colors mt-2"
-            style={{ color: "#fca5a5" }}
-          >
-            Télécharger CV
-          </a>
+          <div className="grid grid-cols-2 gap-3 pt-2">
+            <a
+              href="/cv_amine_jhilel.pdf"
+              download="cv_amine_jhilel.pdf"
+              target="_blank"
+              rel="noopener noreferrer"
+              onClick={() => setIsMobileMenuOpen(false)}
+              className="px-4 py-2.5 rounded-[4px] text-xs font-bold text-center transition-colors"
+              style={{
+                color: "#fca5a5",
+                background: "#0b0b0e",
+                border: "1px solid rgba(239,68,68,0.35)",
+              }}
+            >
+              Télécharger CV
+            </a>
+            <a
+              href="#contact"
+              onClick={() => setIsMobileMenuOpen(false)}
+              className="px-4 py-2.5 rounded-[4px] text-xs font-bold text-center text-white transition-colors"
+              style={{
+                background: "#7f1d1d",
+                border: "1px solid rgba(239,68,68,0.6)",
+              }}
+            >
+              Hire Me
+            </a>
+          </div>
         </motion.div>
       )}
     </header>

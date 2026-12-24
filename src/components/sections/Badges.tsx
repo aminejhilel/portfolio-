@@ -1,11 +1,19 @@
 "use client";
 
-import { useState } from "react";
+import { useState, useEffect, useCallback } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import Image from "next/image";
-import { ShieldCheck, Code2, CheckCircle2, ExternalLink } from "lucide-react";
+import {
+  ShieldCheck,
+  Code2,
+  CheckCircle2,
+  ExternalLink,
+  ChevronLeft,
+  ChevronRight,
+} from "lucide-react";
 
-const CREDLY_URL = "https://www.credly.com/users/amine-jhilel/edit/badges/credly";
+const CREDLY_URL =
+  "https://www.credly.com/users/amine-jhilel/edit/badges/credly";
 
 type IssuerFilter = "all" | "ibm" | "cisco";
 
@@ -104,11 +112,59 @@ const FILTERS: { key: IssuerFilter; label: string; count: number }[] = [
 
 export default function Badges() {
   const [filter, setFilter] = useState<IssuerFilter>("all");
+  const [currentIndex, setCurrentIndex] = useState(0);
+  const [cardsPerView, setCardsPerView] = useState(4);
+  const [isPaused, setIsPaused] = useState(false);
 
   const visibleBadges =
     filter === "all"
       ? BADGES
       : BADGES.filter((badge) => badge.issuerKey === filter);
+
+  // Responsive cards per view
+  useEffect(() => {
+    const updateCardsPerView = () => {
+      if (window.innerWidth < 640) {
+        setCardsPerView(1);
+      } else if (window.innerWidth < 1024) {
+        setCardsPerView(2);
+      } else {
+        setCardsPerView(4);
+      }
+    };
+    updateCardsPerView();
+    window.addEventListener("resize", updateCardsPerView);
+    return () => window.removeEventListener("resize", updateCardsPerView);
+  }, []);
+
+  const maxIndex = Math.max(0, visibleBadges.length - cardsPerView);
+
+  // Clamp index when filter or viewport changes
+  const safeIndex = Math.min(currentIndex, maxIndex);
+
+  const handleNext = useCallback(() => {
+    if (maxIndex === 0) return;
+    setCurrentIndex((prev) => (prev >= maxIndex ? 0 : prev + 1));
+  }, [maxIndex]);
+
+  const handlePrev = useCallback(() => {
+    if (maxIndex === 0) return;
+    setCurrentIndex((prev) => (prev <= 0 ? maxIndex : prev - 1));
+  }, [maxIndex]);
+
+  const handleFilterChange = (nextFilter: IssuerFilter) => {
+    setFilter(nextFilter);
+    setCurrentIndex(0);
+  };
+
+  // Auto-play slider
+  useEffect(() => {
+    if (isPaused || maxIndex === 0) return;
+    const timer = setInterval(handleNext, 3500);
+    return () => clearInterval(timer);
+  }, [isPaused, maxIndex, handleNext]);
+
+  const stepPercent = 100 / cardsPerView;
 
   return (
     <section
@@ -162,7 +218,7 @@ export default function Badges() {
                   <button
                     key={f.key}
                     type="button"
-                    onClick={() => setFilter(f.key)}
+                    onClick={() => handleFilterChange(f.key)}
                     className="px-3.5 py-1.5 rounded-[4px] text-xs font-mono font-semibold transition-all duration-200 cursor-pointer"
                     style={{
                       background: active ? "#7f1d1d" : "#0b0b0e",
@@ -189,99 +245,186 @@ export default function Badges() {
           </div>
         </motion.div>
 
-        {/* Badges Grid */}
-        <motion.div
-          layout
-          className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5"
+        {/* Animated Slider */}
+        <div
+          className="relative"
+          onMouseEnter={() => setIsPaused(true)}
+          onMouseLeave={() => setIsPaused(false)}
         >
-          <AnimatePresence mode="popLayout">
-            {visibleBadges.map((badge, index) => {
-              const Icon =
-                badge.issuerKey === "cisco" ? Code2 : ShieldCheck;
-              return (
-                <motion.a
-                  key={badge.id}
-                  layout
-                  href={CREDLY_URL}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  initial={{ opacity: 0, y: 20 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  exit={{ opacity: 0, scale: 0.95 }}
-                  viewport={{ once: true }}
-                  transition={{ duration: 0.35, delay: index * 0.04 }}
-                  className="group relative text-left rounded-[4px] p-4 transition-all duration-300 flex flex-col justify-between cursor-pointer hover:-translate-y-1"
-                  style={{
-                    background:
-                      "linear-gradient(145deg, rgba(16, 6, 8, 0.92) 0%, rgba(7, 7, 9, 0.98) 100%)",
-                    border: badge.featured
-                      ? "1px solid rgba(220,38,38,0.45)"
-                      : "1px solid rgba(255,255,255,0.08)",
-                    boxShadow: "0 8px 28px rgba(0,0,0,0.45)",
+          {/* Slider Viewport */}
+          <div className="overflow-hidden -mx-2.5 px-0.5 py-2">
+            <AnimatePresence mode="wait">
+              <motion.div
+                key={filter}
+                initial={{ opacity: 0, y: 12 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={{ opacity: 0, y: -12 }}
+                transition={{ duration: 0.25 }}
+              >
+                <motion.div
+                  className="flex"
+                  animate={{ x: `-${safeIndex * stepPercent}%` }}
+                  transition={{
+                    type: "spring",
+                    stiffness: 240,
+                    damping: 28,
+                    mass: 0.9,
                   }}
                 >
-                  {/* Hover glow border */}
-                  <div
-                    className="pointer-events-none absolute inset-0 rounded-[4px] opacity-0 group-hover:opacity-100 transition-opacity duration-300"
-                    style={{
-                      border: "1px solid rgba(239,68,68,0.6)",
-                      boxShadow: "0 0 24px rgba(220,38,38,0.18)",
-                    }}
-                  />
-
-                  <div>
-                    {/* Badge Image Frame */}
-                    <div
-                      className="relative w-full aspect-square rounded-[4px] overflow-hidden mb-4 flex items-center justify-center p-2"
-                      style={{
-                        background: "#050507",
-                        border: "1px solid rgba(255,255,255,0.06)",
-                      }}
-                    >
-                      <Image
-                        src={badge.imageUrl}
-                        alt={badge.title}
-                        width={400}
-                        height={400}
-                        className="w-full h-full object-contain transition-transform duration-300 group-hover:scale-[1.03]"
-                      />
-                    </div>
-
-                    {/* Issuer & Category */}
-                    <div className="flex items-center justify-between gap-2 mb-2">
-                      <span
-                        className="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-[4px] text-[11px] font-mono font-semibold"
-                        style={{
-                          background: "rgba(220,38,38,0.12)",
-                          border: "1px solid rgba(220,38,38,0.3)",
-                          color: "#fca5a5",
-                        }}
+                  {visibleBadges.map((badge, index) => {
+                    const Icon =
+                      badge.issuerKey === "cisco" ? Code2 : ShieldCheck;
+                    return (
+                      <div
+                        key={badge.id}
+                        className="shrink-0 px-2.5"
+                        style={{ width: `${stepPercent}%` }}
                       >
-                        <Icon className="w-3 h-3 text-red-400" />
-                        {badge.issuer}
-                      </span>
-                    </div>
+                        <motion.a
+                          href={CREDLY_URL}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          initial={{ opacity: 0, scale: 0.95 }}
+                          whileInView={{ opacity: 1, scale: 1 }}
+                          viewport={{ once: true }}
+                          transition={{ duration: 0.35, delay: index * 0.04 }}
+                          whileHover={{ y: -6 }}
+                          className="group relative h-full text-left rounded-[4px] p-4 transition-colors duration-300 flex flex-col justify-between cursor-pointer"
+                          style={{
+                            background:
+                              "linear-gradient(145deg, rgba(16, 6, 8, 0.92) 0%, rgba(7, 7, 9, 0.98) 100%)",
+                            border: badge.featured
+                              ? "1px solid rgba(220,38,38,0.45)"
+                              : "1px solid rgba(255,255,255,0.08)",
+                            boxShadow: "0 8px 28px rgba(0,0,0,0.45)",
+                          }}
+                        >
+                          {/* Hover glow border */}
+                          <div
+                            className="pointer-events-none absolute inset-0 rounded-[4px] opacity-0 group-hover:opacity-100 transition-opacity duration-300"
+                            style={{
+                              border: "1px solid rgba(239,68,68,0.65)",
+                              boxShadow: "0 0 26px rgba(220,38,38,0.22)",
+                            }}
+                          />
 
-                    {/* Title */}
-                    <h3 className="text-sm sm:text-base font-bold text-white leading-snug group-hover:text-red-100 transition-colors">
-                      {badge.title}
-                    </h3>
-                  </div>
+                          <div>
+                            {/* Badge Image Frame */}
+                            <div
+                              className="relative w-full aspect-square rounded-[4px] overflow-hidden mb-4 flex items-center justify-center p-2"
+                              style={{
+                                background: "#050507",
+                                border: "1px solid rgba(255,255,255,0.06)",
+                              }}
+                            >
+                              <Image
+                                src={badge.imageUrl}
+                                alt={badge.title}
+                                width={400}
+                                height={400}
+                                className="w-full h-full object-contain transition-transform duration-500 ease-out group-hover:scale-105"
+                              />
+                            </div>
 
-                  {/* Footer metadata */}
-                  <div className="mt-4 pt-3 border-t border-white/5 flex items-center justify-between text-xs text-slate-400">
-                    <span>{badge.category}</span>
-                    <span className="inline-flex items-center gap-1 text-red-400 font-medium group-hover:text-red-300 transition-colors">
-                      <CheckCircle2 className="w-3.5 h-3.5" />
-                      Credly
-                      <ExternalLink className="w-3 h-3 opacity-80" />
-                    </span>
-                  </div>
-                </motion.a>
-              );
-            })}
-          </AnimatePresence>
-        </motion.div>
+                            {/* Issuer Tag */}
+                            <div className="flex items-center justify-between gap-2 mb-2">
+                              <span
+                                className="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-[4px] text-[11px] font-mono font-semibold"
+                                style={{
+                                  background: "rgba(220,38,38,0.12)",
+                                  border: "1px solid rgba(220,38,38,0.3)",
+                                  color: "#fca5a5",
+                                }}
+                              >
+                                <Icon className="w-3 h-3 text-red-400" />
+                                {badge.issuer}
+                              </span>
+                            </div>
+
+                            {/* Title */}
+                            <h3 className="text-sm sm:text-base font-bold text-white leading-snug group-hover:text-red-100 transition-colors">
+                              {badge.title}
+                            </h3>
+                          </div>
+
+                          {/* Footer metadata */}
+                          <div className="mt-4 pt-3 border-t border-white/5 flex items-center justify-between text-xs text-slate-400">
+                            <span>{badge.category}</span>
+                            <span className="inline-flex items-center gap-1 text-red-400 font-medium group-hover:text-red-300 transition-colors">
+                              <CheckCircle2 className="w-3.5 h-3.5" />
+                              Credly
+                              <ExternalLink className="w-3 h-3 opacity-80" />
+                            </span>
+                          </div>
+                        </motion.a>
+                      </div>
+                    );
+                  })}
+                </motion.div>
+              </motion.div>
+            </AnimatePresence>
+          </div>
+
+          {/* Slider Controls & Pagination */}
+          {maxIndex > 0 && (
+            <div className="mt-6 flex items-center justify-between gap-4">
+              {/* Pagination Dots */}
+              <div className="flex items-center gap-2">
+                {Array.from({ length: maxIndex + 1 }).map((_, idx) => {
+                  const isActive = idx === safeIndex;
+                  return (
+                    <button
+                      key={idx}
+                      type="button"
+                      aria-label={`Slide ${idx + 1}`}
+                      onClick={() => setCurrentIndex(idx)}
+                      className="h-1.5 rounded-full transition-all duration-300 cursor-pointer"
+                      style={{
+                        width: isActive ? "28px" : "8px",
+                        background: isActive
+                          ? "linear-gradient(90deg, #dc2626, #ef4444)"
+                          : "rgba(255,255,255,0.2)",
+                        boxShadow: isActive
+                          ? "0 0 10px rgba(220,38,38,0.6)"
+                          : "none",
+                      }}
+                    />
+                  );
+                })}
+              </div>
+
+              {/* Prev / Next Buttons */}
+              <div className="flex items-center gap-2">
+                <button
+                  type="button"
+                  aria-label="Badge précédent"
+                  onClick={handlePrev}
+                  className="p-2 rounded-[4px] transition-all duration-200 hover:bg-[#14080a] cursor-pointer"
+                  style={{
+                    background: "#0b0b0e",
+                    border: "1px solid rgba(239,68,68,0.35)",
+                    color: "#fca5a5",
+                  }}
+                >
+                  <ChevronLeft className="w-4 h-4" />
+                </button>
+                <button
+                  type="button"
+                  aria-label="Badge suivant"
+                  onClick={handleNext}
+                  className="p-2 rounded-[4px] transition-all duration-200 hover:bg-[#991b1b] cursor-pointer"
+                  style={{
+                    background: "#7f1d1d",
+                    border: "1px solid rgba(239,68,68,0.6)",
+                    color: "#ffffff",
+                  }}
+                >
+                  <ChevronRight className="w-4 h-4" />
+                </button>
+              </div>
+            </div>
+          )}
+        </div>
       </div>
     </section>
   );

@@ -53,7 +53,7 @@ const MOCK_PROJECTS = [
     title: "JHILEL FaceTrack AI",
     description: "Système de détection faciale en temps réel avec analyse émotionnelle multi-classes et overlay webcam.",
     techStack: ["React", "Python", "TensorFlow.js", "WebRTC", "TailwindCSS"],
-    imageUrl: "/projects/facetrackai.svg",
+    imageUrl: "/projects/facetrackai.jpg",
     category: "AI",
     liveLink: "https://euphonious-tartufo-ff373f.netlify.app/",
   },

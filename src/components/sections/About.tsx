@@ -2,11 +2,15 @@
 
 import { motion } from "framer-motion";
 import { User, Zap } from "lucide-react";
+import { useTheme } from "@/components/ThemeProvider";
 import dynamic from "next/dynamic";
 
 const Lanyard = dynamic(() => import("@/components/Lanyard"), { ssr: false });
 
 export default function About() {
+  const { theme } = useTheme();
+  const isLight = theme === "light";
+
   return (
     <section id="about" className="py-16 sm:py-24 text-white relative overflow-hidden" style={{ background: '#000000' }}>
       {/* Decorative blobs in Dark Red */}
@@ -64,20 +68,32 @@ export default function About() {
               <div
                 className="flex items-center gap-3 px-4 py-3 rounded-[4px]"
                 style={{
-                  background: '#0b0b0e',
-                  border: '1px solid rgba(220,38,38,0.35)',
-                  boxShadow: '0 8px 24px rgba(0,0,0,0.6)',
+                  background: isLight ? "#ffffff" : "#0b0b0e",
+                  border: isLight
+                    ? "1px solid rgba(220,38,38,0.25)"
+                    : "1px solid rgba(220,38,38,0.35)",
+                  boxShadow: isLight
+                    ? "0 8px 20px rgba(15,23,42,0.06)"
+                    : "0 8px 24px rgba(0,0,0,0.6)",
                 }}
               >
                 <div
                   className="w-10 h-10 rounded-[4px] flex items-center justify-center"
-                  style={{ background: '#160a0c', border: '1px solid rgba(220,38,38,0.4)' }}
+                  style={{
+                    background: isLight ? "#fef2f2" : "#160a0c",
+                    border: "1px solid rgba(220,38,38,0.35)",
+                  }}
                 >
-                  <User className="w-5 h-5 text-red-400" />
+                  <User className="w-5 h-5 text-red-500" />
                 </div>
                 <div>
                   <div className="text-xs text-slate-500">Expérience</div>
-                  <div className="font-semibold text-white">1+ An</div>
+                  <div
+                    className="font-semibold"
+                    style={{ color: isLight ? "#0f172a" : "#ffffff" }}
+                  >
+                    1+ An
+                  </div>
                 </div>
               </div>
 
@@ -85,20 +101,32 @@ export default function About() {
               <div
                 className="flex items-center gap-3 px-4 py-3 rounded-[4px]"
                 style={{
-                  background: '#0b0b0e',
-                  border: '1px solid rgba(220,38,38,0.35)',
-                  boxShadow: '0 8px 24px rgba(0,0,0,0.6)',
+                  background: isLight ? "#ffffff" : "#0b0b0e",
+                  border: isLight
+                    ? "1px solid rgba(220,38,38,0.25)"
+                    : "1px solid rgba(220,38,38,0.35)",
+                  boxShadow: isLight
+                    ? "0 8px 20px rgba(15,23,42,0.06)"
+                    : "0 8px 24px rgba(0,0,0,0.6)",
                 }}
               >
                 <div
                   className="w-10 h-10 rounded-[4px] flex items-center justify-center"
-                  style={{ background: '#160a0c', border: '1px solid rgba(220,38,38,0.4)' }}
+                  style={{
+                    background: isLight ? "#fef2f2" : "#160a0c",
+                    border: "1px solid rgba(220,38,38,0.35)",
+                  }}
                 >
-                  <Zap className="w-5 h-5 text-red-400" />
+                  <Zap className="w-5 h-5 text-red-500" />
                 </div>
                 <div>
                   <div className="text-xs text-slate-500">Projets</div>
-                  <div className="font-semibold text-white">10+ Complétés</div>
+                  <div
+                    className="font-semibold"
+                    style={{ color: isLight ? "#0f172a" : "#ffffff" }}
+                  >
+                    10+ Complétés
+                  </div>
                 </div>
               </div>
             </div>

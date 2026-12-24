@@ -2,6 +2,7 @@
 
 import React from "react";
 import { motion } from "framer-motion";
+import { useTheme } from "@/components/ThemeProvider";
 
 interface ShimmerButtonProps {
   href: string;
@@ -11,6 +12,8 @@ interface ShimmerButtonProps {
 }
 
 export default function ShimmerButton({ href, children, className = "", isPrimary = true }: ShimmerButtonProps) {
+  const { theme } = useTheme();
+  const isLight = theme === "light";
   const customCss = `
     @property --angle {
       syntax: '<angle>';
@@ -47,6 +50,8 @@ export default function ShimmerButton({ href, children, className = "", isPrimar
           className={`relative z-10 inline-flex items-center justify-center w-full h-full px-8 py-3 rounded-[4px] transition-colors duration-300 font-bold ${
             isPrimary 
               ? "text-white bg-[#7f1d1d] group-hover:bg-[#991b1b]" 
+              : isLight
+              ? "text-red-700 bg-white group-hover:bg-red-50"
               : "text-[#fca5a5] bg-[#0a0a0c] group-hover:bg-[#160808]"
           }`}
           style={{

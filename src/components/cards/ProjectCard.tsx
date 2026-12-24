@@ -2,6 +2,7 @@
 
 import { motion } from "framer-motion";
 import { ExternalLink, Code } from "lucide-react";
+import { useTheme } from "@/components/ThemeProvider";
 
 interface ProjectProps {
   title: string;
@@ -20,26 +21,40 @@ export default function ProjectCard({
   liveLink,
   githubLink,
 }: ProjectProps) {
+  const { theme } = useTheme();
+  const isLight = theme === "light";
+
   return (
     <motion.div
       whileHover={{ y: -6 }}
       transition={{ duration: 0.25 }}
       className="group relative overflow-hidden rounded-[4px] p-5 flex flex-col h-full"
       style={{
-        background: 'linear-gradient(180deg, #0d0d10 0%, #070709 100%)',
-        border: '1px solid rgba(255,255,255,0.1)',
-        boxShadow: '0 12px 32px rgba(0,0,0,0.65), inset 0 1px 0 rgba(255,255,255,0.06)',
-        transition: 'box-shadow 0.3s ease, border-color 0.3s ease',
+        background: isLight
+          ? "#ffffff"
+          : "linear-gradient(180deg, #0d0d10 0%, #070709 100%)",
+        border: isLight
+          ? "1px solid rgba(15,23,42,0.1)"
+          : "1px solid rgba(255,255,255,0.1)",
+        boxShadow: isLight
+          ? "0 10px 28px rgba(15,23,42,0.06)"
+          : "0 12px 32px rgba(0,0,0,0.65), inset 0 1px 0 rgba(255,255,255,0.06)",
+        transition: "box-shadow 0.3s ease, border-color 0.3s ease",
       }}
       onMouseEnter={(e) => {
-        (e.currentTarget as HTMLElement).style.boxShadow =
-          '0 16px 40px rgba(220,38,38,0.2), 0 12px 32px rgba(0,0,0,0.75), inset 0 1px 0 rgba(255,255,255,0.08)';
-        (e.currentTarget as HTMLElement).style.borderColor = 'rgba(220,38,38,0.5)';
+        (e.currentTarget as HTMLElement).style.boxShadow = isLight
+          ? "0 16px 36px rgba(220,38,38,0.14), 0 8px 20px rgba(15,23,42,0.08)"
+          : "0 16px 40px rgba(220,38,38,0.2), 0 12px 32px rgba(0,0,0,0.75), inset 0 1px 0 rgba(255,255,255,0.08)";
+        (e.currentTarget as HTMLElement).style.borderColor =
+          "rgba(220,38,38,0.5)";
       }}
       onMouseLeave={(e) => {
-        (e.currentTarget as HTMLElement).style.boxShadow =
-          '0 12px 32px rgba(0,0,0,0.65), inset 0 1px 0 rgba(255,255,255,0.06)';
-        (e.currentTarget as HTMLElement).style.borderColor = 'rgba(255,255,255,0.1)';
+        (e.currentTarget as HTMLElement).style.boxShadow = isLight
+          ? "0 10px 28px rgba(15,23,42,0.06)"
+          : "0 12px 32px rgba(0,0,0,0.65), inset 0 1px 0 rgba(255,255,255,0.06)";
+        (e.currentTarget as HTMLElement).style.borderColor = isLight
+          ? "rgba(15,23,42,0.1)"
+          : "rgba(255,255,255,0.1)";
       }}
     >
       {/* Subtle top-edge crimson accent */}
@@ -51,18 +66,43 @@ export default function ProjectCard({
       />
 
       {/* Image */}
-      <div className="relative h-48 w-full overflow-hidden rounded-[4px] mb-5 bg-[#121216] border border-white/5 shrink-0">
+      <div
+        className="relative h-48 w-full overflow-hidden rounded-[4px] mb-5 shrink-0"
+        style={{
+          background: isLight ? "#f1f5f9" : "#121216",
+          border: isLight
+            ? "1px solid rgba(15,23,42,0.08)"
+            : "1px solid rgba(255,255,255,0.05)",
+        }}
+      >
         <img
           src={imageUrl}
           alt={title}
           className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-110"
         />
-        <div className="absolute inset-0 bg-gradient-to-t from-[#000000]/50 to-transparent" />
+        <div
+          className="absolute inset-0"
+          style={{
+            background: isLight
+              ? "linear-gradient(to top, rgba(15,23,42,0.18), transparent)"
+              : "linear-gradient(to top, rgba(0,0,0,0.5), transparent)",
+          }}
+        />
       </div>
 
       {/* Text */}
-      <h3 className="text-xl font-bold text-white mb-2 tracking-tight">{title}</h3>
-      <p className="text-slate-400 text-sm mb-5 line-clamp-3 leading-relaxed flex-1">{description}</p>
+      <h3
+        className="text-xl font-bold mb-2 tracking-tight"
+        style={{ color: isLight ? "#0f172a" : "#ffffff" }}
+      >
+        {title}
+      </h3>
+      <p
+        className="text-sm mb-5 line-clamp-3 leading-relaxed flex-1"
+        style={{ color: isLight ? "#475569" : "#94a3b8" }}
+      >
+        {description}
+      </p>
 
       {/* Tech pills */}
       <div className="flex flex-wrap gap-2 mb-6">
@@ -71,9 +111,9 @@ export default function ProjectCard({
             key={tech}
             className="px-2.5 py-1 text-xs font-mono font-medium rounded-[4px]"
             style={{
-              color: '#fca5a5',
-              background: '#16090b',
-              border: '1px solid rgba(220,38,38,0.4)',
+              color: isLight ? "#b91c1c" : "#fca5a5",
+              background: isLight ? "#fef2f2" : "#16090b",
+              border: "1px solid rgba(220,38,38,0.35)",
             }}
           >
             {tech}
@@ -84,7 +124,11 @@ export default function ProjectCard({
       {/* Footer links */}
       <div
         className="flex justify-between items-center pt-4 mt-auto"
-        style={{ borderTop: '1px solid rgba(255,255,255,0.07)' }}
+        style={{
+          borderTop: isLight
+            ? "1px solid rgba(15,23,42,0.08)"
+            : "1px solid rgba(255,255,255,0.07)",
+        }}
       >
         {githubLink ? (
           <a

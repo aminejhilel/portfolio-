@@ -4,6 +4,7 @@ import { motion } from "framer-motion";
 import dynamic from "next/dynamic";
 import ShimmerButton from "../ui/ShimmerButton";
 import { ArrowRight, GraduationCap, Sparkles } from "lucide-react";
+import { useTheme } from "@/components/ThemeProvider";
 
 const ParticleRays = dynamic(() => import("../ParticleRays"), { ssr: false });
 const DepthText = dynamic(() => import("../DepthText"), { ssr: false });
@@ -11,11 +12,17 @@ const DepthText = dynamic(() => import("../DepthText"), { ssr: false });
 const TECH_HIGHLIGHTS = ["Next.js", "React", "TypeScript", "UI / UX"];
 
 export default function Hero() {
+  const { theme } = useTheme();
+  const isLight = theme === "light";
+
   return (
     <section
       id="hero"
-      className="relative min-h-screen w-full flex flex-col items-center justify-center overflow-hidden text-white px-4 sm:px-6 pt-24 pb-20 sm:pt-28 sm:pb-20"
-      style={{ background: "#030102" }}
+      className="relative min-h-screen w-full flex flex-col items-center justify-center overflow-hidden px-4 sm:px-6 pt-24 pb-20 sm:pt-28 sm:pb-20 transition-colors duration-300"
+      style={{
+        background: isLight ? "#fef2f2" : "#030102",
+        color: isLight ? "#0f172a" : "#ffffff",
+      }}
     >
       {/* ParticleRays WebGL2 volumetric light & dust background */}
       <div className="absolute inset-0 pointer-events-none">
@@ -42,14 +49,17 @@ export default function Hero() {
       <div
         className="absolute inset-0 pointer-events-none"
         style={{
-          background:
-            "radial-gradient(ellipse 75% 60% at 50% 42%, transparent 25%, rgba(0,0,0,0.78) 100%)",
+          background: isLight
+            ? "radial-gradient(ellipse 75% 60% at 50% 42%, rgba(255,255,255,0.45) 20%, rgba(248,250,252,0.85) 100%)"
+            : "radial-gradient(ellipse 75% 60% at 50% 42%, transparent 25%, rgba(0,0,0,0.78) 100%)",
         }}
       />
       <div
         className="absolute inset-x-0 bottom-0 h-40 pointer-events-none"
         style={{
-          background: "linear-gradient(to bottom, transparent 0%, #000000 100%)",
+          background: isLight
+            ? "linear-gradient(to bottom, transparent 0%, #f8fafc 100%)"
+            : "linear-gradient(to bottom, transparent 0%, #000000 100%)",
         }}
       />
 
@@ -69,10 +79,15 @@ export default function Hero() {
           <div
             className="relative inline-flex items-center rounded-[4px] overflow-hidden text-xs font-mono tracking-wide"
             style={{
-              background: "linear-gradient(180deg, #131115 0%, #09080a 100%)",
-              border: "1px solid rgba(255, 255, 255, 0.12)",
-              boxShadow:
-                "0 10px 28px rgba(0, 0, 0, 0.75), inset 0 1px 0 rgba(255, 255, 255, 0.06)",
+              background: isLight
+                ? "#ffffff"
+                : "linear-gradient(180deg, #131115 0%, #09080a 100%)",
+              border: isLight
+                ? "1px solid rgba(220, 38, 38, 0.25)"
+                : "1px solid rgba(255, 255, 255, 0.12)",
+              boxShadow: isLight
+                ? "0 8px 24px rgba(15, 23, 42, 0.08)"
+                : "0 10px 28px rgba(0, 0, 0, 0.75), inset 0 1px 0 rgba(255, 255, 255, 0.06)",
             }}
           >
             {/* Top crimson specular edge */}
@@ -88,21 +103,31 @@ export default function Hero() {
             <span
               className="inline-flex items-center gap-2 px-2.5 py-1.5"
               style={{
-                background: "#190a0d",
-                borderRight: "1px solid rgba(255, 255, 255, 0.1)",
+                background: isLight ? "#fef2f2" : "#190a0d",
+                borderRight: isLight
+                  ? "1px solid rgba(220, 38, 38, 0.18)"
+                  : "1px solid rgba(255, 255, 255, 0.1)",
               }}
             >
               <span className="relative flex h-2 w-2">
                 <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-red-400 opacity-75" />
                 <span className="relative inline-flex rounded-full h-2 w-2 bg-red-500" />
               </span>
-              <GraduationCap className="w-3.5 h-3.5 text-red-400" />
+              <GraduationCap className="w-3.5 h-3.5 text-red-500" />
             </span>
 
             {/* Right label segment */}
-            <span className="px-3.5 py-1.5 text-zinc-300">
+            <span
+              className="px-3.5 py-1.5"
+              style={{ color: isLight ? "#475569" : "#d4d4d8" }}
+            >
               Étudiant en Licence à{" "}
-              <span className="text-white font-semibold">SupMTI</span>
+              <span
+                className="font-semibold"
+                style={{ color: isLight ? "#0f172a" : "#ffffff" }}
+              >
+                SupMTI
+              </span>
             </span>
           </div>
         </motion.div>
@@ -127,7 +152,7 @@ export default function Hero() {
             text="AMINE JHILEL"
             layers={30}
             depth={2.2}
-            faceColor="#ffffff"
+            faceColor={isLight ? "#0f172a" : "#ffffff"}
             depthColor="#dc2626"
             fontSize="clamp(2.5rem, 10vw, 6.8rem)"
             fontWeight={400}
@@ -149,10 +174,15 @@ export default function Hero() {
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.8, delay: 0.35 }}
         >
-          <span className="text-zinc-300">Full-Stack Developer</span>
+          <span style={{ color: isLight ? "#334155" : "#d4d4d8" }}>
+            Full-Stack Developer
+          </span>
           <span className="text-red-500/80">•</span>
-          <span className="inline-flex items-center gap-1.5 text-red-400 font-semibold">
-            <Sparkles className="w-3.5 h-3.5 text-red-400" />
+          <span
+            className="inline-flex items-center gap-1.5 font-semibold"
+            style={{ color: isLight ? "#dc2626" : "#f87171" }}
+          >
+            <Sparkles className="w-3.5 h-3.5 text-red-500" />
             UI &amp; UX Designer
           </span>
         </motion.div>
@@ -171,12 +201,16 @@ export default function Hero() {
 
         {/* Description */}
         <motion.p
-          className="text-sm sm:text-base md:text-lg leading-relaxed max-w-2xl text-zinc-300/90 font-normal"
+          className="text-sm sm:text-base md:text-lg leading-relaxed max-w-2xl font-normal"
+          style={{ color: isLight ? "#475569" : "rgba(212,212,216,0.9)" }}
           initial={{ opacity: 0, y: 10 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.8, delay: 0.55 }}
         >
-          <span className="text-white font-semibold">
+          <span
+            className="font-semibold"
+            style={{ color: isLight ? "#0f172a" : "#ffffff" }}
+          >
             Développement web &amp; Design d&apos;interfaces.
           </span>{" "}
           Je conçois des expériences numériques modernes, rapides et soignées — de
@@ -198,11 +232,16 @@ export default function Hero() {
           </ShimmerButton>
           <a
             href="#about"
-            className="w-full sm:w-auto px-7 py-3 rounded-[4px] text-sm font-semibold text-zinc-200 transition-all duration-300 hover:text-white hover:border-red-500/60 hover:bg-[#160a0c] text-center"
+            className="w-full sm:w-auto px-7 py-3 rounded-[4px] text-sm font-semibold transition-all duration-300 hover:border-red-500/60 text-center"
             style={{
-              background: "#0c0c0f",
-              border: "1px solid rgba(255, 255, 255, 0.14)",
-              boxShadow: "0 4px 16px rgba(0, 0, 0, 0.5)",
+              background: isLight ? "#ffffff" : "#0c0c0f",
+              color: isLight ? "#0f172a" : "#e4e4e7",
+              border: isLight
+                ? "1px solid rgba(15, 23, 42, 0.14)"
+                : "1px solid rgba(255, 255, 255, 0.14)",
+              boxShadow: isLight
+                ? "0 4px 14px rgba(15, 23, 42, 0.06)"
+                : "0 4px 16px rgba(0, 0, 0, 0.5)",
             }}
           >
             En savoir plus →
@@ -219,10 +258,13 @@ export default function Hero() {
           {TECH_HIGHLIGHTS.map((tech) => (
             <span
               key={tech}
-              className="px-3 py-1 rounded-[4px] text-[11px] font-mono tracking-wider text-zinc-300"
+              className="px-3 py-1 rounded-[4px] text-[11px] font-mono tracking-wider"
               style={{
-                background: "#0b0b0e",
-                border: "1px solid rgba(255, 255, 255, 0.1)",
+                background: isLight ? "#ffffff" : "#0b0b0e",
+                color: isLight ? "#334155" : "#d4d4d8",
+                border: isLight
+                  ? "1px solid rgba(15, 23, 42, 0.1)"
+                  : "1px solid rgba(255, 255, 255, 0.1)",
               }}
             >
               {tech}

@@ -2,6 +2,7 @@
 
 import { motion } from "framer-motion";
 import { Mail, Phone } from "lucide-react";
+import { useTheme } from "@/components/ThemeProvider";
 
 const GithubIcon = ({ className = "w-7 h-7" }: { className?: string }) => (
   <svg viewBox="0 0 24 24" fill="currentColor" className={className}>
@@ -44,6 +45,9 @@ const socialLinks = [
 ];
 
 export default function Contact() {
+  const { theme } = useTheme();
+  const isLight = theme === "light";
+
   return (
     <section
       id="contact"
@@ -95,16 +99,25 @@ export default function Contact() {
           transition={{ duration: 0.5, delay: 0.1 }}
           className="rounded-[4px] p-5 sm:p-8 mb-5 relative overflow-hidden"
           style={{
-            background: "linear-gradient(180deg, #0d0d10 0%, #070709 100%)",
-            border: "1px solid rgba(255,255,255,0.1)",
-            boxShadow: "0 16px 40px rgba(0,0,0,0.7)",
+            background: isLight
+              ? "#ffffff"
+              : "linear-gradient(180deg, #0d0d10 0%, #070709 100%)",
+            border: isLight
+              ? "1px solid rgba(15,23,42,0.1)"
+              : "1px solid rgba(255,255,255,0.1)",
+            boxShadow: isLight
+              ? "0 12px 32px rgba(15,23,42,0.06)"
+              : "0 16px 40px rgba(0,0,0,0.7)",
           }}
         >
           <div
             className="absolute top-0 left-0 right-0 h-[2px]"
             style={{ background: "linear-gradient(90deg, transparent, rgba(220,38,38,0.6), transparent)" }}
           />
-          <h3 className="text-lg font-semibold text-white text-center mb-6">
+          <h3
+            className="text-lg font-semibold text-center mb-6"
+            style={{ color: isLight ? "#0f172a" : "#ffffff" }}
+          >
             Informations de contact
           </h3>
 
@@ -120,36 +133,45 @@ export default function Contact() {
                 whileHover={{ y: -2 }}
                 className="flex items-center gap-4 rounded-[4px] px-5 py-4 transition-all duration-200"
                 style={{
-                  background: "#121216",
-                  border: "1px solid rgba(255,255,255,0.09)",
+                  background: isLight ? "#f8fafc" : "#121216",
+                  border: isLight
+                    ? "1px solid rgba(15,23,42,0.08)"
+                    : "1px solid rgba(255,255,255,0.09)",
                   textDecoration: "none",
                 }}
                 onMouseEnter={(e) => {
                   e.currentTarget.style.borderColor = "rgba(220,38,38,0.45)";
-                  e.currentTarget.style.background = "#170b0d";
+                  e.currentTarget.style.background = isLight ? "#fef2f2" : "#170b0d";
                 }}
                 onMouseLeave={(e) => {
-                  e.currentTarget.style.borderColor = "rgba(255,255,255,0.09)";
-                  e.currentTarget.style.background = "#121216";
+                  e.currentTarget.style.borderColor = isLight
+                    ? "rgba(15,23,42,0.08)"
+                    : "rgba(255,255,255,0.09)";
+                  e.currentTarget.style.background = isLight ? "#f8fafc" : "#121216";
                 }}
               >
                 <div
                   className="w-10 h-10 rounded-[4px] flex items-center justify-center flex-shrink-0"
                   style={{
-                    background: "#1c0b0e",
-                    border: "1px solid rgba(220,38,38,0.4)",
+                    background: isLight ? "#fef2f2" : "#1c0b0e",
+                    border: "1px solid rgba(220,38,38,0.35)",
                   }}
                 >
-                  <item.icon className="w-5 h-5 text-red-400" />
+                  <item.icon className="w-5 h-5 text-red-500" />
                 </div>
                 <div className="min-w-0">
                   <p
                     className="text-xs font-semibold tracking-widest mb-0.5"
-                    style={{ color: "rgba(255,255,255,0.4)" }}
+                    style={{
+                      color: isLight ? "#64748b" : "rgba(255,255,255,0.4)",
+                    }}
                   >
                     {item.label}
                   </p>
-                  <p className="text-white font-semibold text-sm break-all sm:break-normal">
+                  <p
+                    className="font-semibold text-sm break-all sm:break-normal"
+                    style={{ color: isLight ? "#0f172a" : "#ffffff" }}
+                  >
                     {item.value}
                   </p>
                 </div>
@@ -179,22 +201,37 @@ export default function Contact() {
               whileHover={{ y: -2 }}
               className="flex flex-col items-center justify-center gap-3 rounded-[4px] py-6 transition-all duration-200"
               style={{
-                background: "linear-gradient(180deg, #0d0d10 0%, #070709 100%)",
-                border: "1px solid rgba(255,255,255,0.1)",
-                boxShadow: "0 8px 24px rgba(0,0,0,0.6)",
+                background: isLight
+                  ? "#ffffff"
+                  : "linear-gradient(180deg, #0d0d10 0%, #070709 100%)",
+                border: isLight
+                  ? "1px solid rgba(15,23,42,0.1)"
+                  : "1px solid rgba(255,255,255,0.1)",
+                boxShadow: isLight
+                  ? "0 8px 24px rgba(15,23,42,0.06)"
+                  : "0 8px 24px rgba(0,0,0,0.6)",
                 textDecoration: "none",
               }}
               onMouseEnter={(e) => {
                 e.currentTarget.style.borderColor = "rgba(220,38,38,0.45)";
-                e.currentTarget.style.background = "#160a0c";
+                e.currentTarget.style.background = isLight ? "#fef2f2" : "#160a0c";
               }}
               onMouseLeave={(e) => {
-                e.currentTarget.style.borderColor = "rgba(255,255,255,0.1)";
-                e.currentTarget.style.background = "linear-gradient(180deg, #0d0d10 0%, #070709 100%)";
+                e.currentTarget.style.borderColor = isLight
+                  ? "rgba(15,23,42,0.1)"
+                  : "rgba(255,255,255,0.1)";
+                e.currentTarget.style.background = isLight
+                  ? "#ffffff"
+                  : "linear-gradient(180deg, #0d0d10 0%, #070709 100%)";
               }}
             >
-              <social.icon className="w-7 h-7 text-slate-300" />
-              <span className="text-sm font-medium text-slate-300">
+              <social.icon
+                className={`w-7 h-7 ${isLight ? "text-slate-700" : "text-slate-300"}`}
+              />
+              <span
+                className="text-sm font-medium"
+                style={{ color: isLight ? "#334155" : "#cbd5e1" }}
+              >
                 {social.label}
               </span>
             </motion.a>

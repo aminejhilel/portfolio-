@@ -40,7 +40,7 @@ const socialLinks = [
   {
     icon: LinkedinIcon,
     label: "LinkedIn",
-    href: "https://linkedin.com/in/amine-jhilel",
+    href: "https://www.linkedin.com/in/amine-jhilel-040234361/",
   },
 ];
 

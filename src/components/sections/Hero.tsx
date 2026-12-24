@@ -171,8 +171,8 @@ export default function Hero() {
         >
           <StrokeText
             text="FULL-STACK DEVELOPER  •  UI & UX DESIGNER"
-            strokeColor={isLight ? "#b91c1c" : "#ef4444"}
-            fillColor={isLight ? "#dc2626" : "#e4e4e7"}
+            strokeColor={isLight ? "#000000" : "#ef4444"}
+            fillColor={isLight ? "#000000" : "#ef4444"}
             strokeWidth={1.1}
             drawDuration={1.8}
             fillDelay={0.15}

@@ -11,6 +11,7 @@ import {
   ChevronLeft,
   ChevronRight,
 } from "lucide-react";
+import { useTheme } from "@/components/ThemeProvider";
 
 const CREDLY_URL =
   "https://www.credly.com/users/amine-jhilel/edit/badges/credly";
@@ -111,6 +112,8 @@ const FILTERS: { key: IssuerFilter; label: string; count: number }[] = [
 ];
 
 export default function Badges() {
+  const { theme } = useTheme();
+  const isLight = theme === "light";
   const [filter, setFilter] = useState<IssuerFilter>("all");
   const [currentIndex, setCurrentIndex] = useState(0);
   const [cardsPerView, setCardsPerView] = useState(4);
@@ -169,8 +172,11 @@ export default function Badges() {
   return (
     <section
       id="badges"
-      className="py-16 sm:py-24 text-white relative overflow-hidden"
-      style={{ background: "#000000" }}
+      className="py-16 sm:py-24 relative overflow-hidden transition-colors duration-300"
+      style={{
+        background: isLight ? "#f8fafc" : "#000000",
+        color: isLight ? "#0f172a" : "#ffffff",
+      }}
     >
       {/* Ambient blobs */}
       <div className="absolute inset-0 pointer-events-none">
@@ -221,11 +227,17 @@ export default function Badges() {
                     onClick={() => handleFilterChange(f.key)}
                     className="px-3.5 py-1.5 rounded-[4px] text-xs font-mono font-semibold transition-all duration-200 cursor-pointer"
                     style={{
-                      background: active ? "#7f1d1d" : "#0b0b0e",
+                      background: active
+                        ? "#7f1d1d"
+                        : isLight
+                        ? "#ffffff"
+                        : "#0b0b0e",
                       border: active
                         ? "1px solid rgba(239,68,68,0.65)"
+                        : isLight
+                        ? "1px solid rgba(15,23,42,0.12)"
                         : "1px solid rgba(255,255,255,0.1)",
-                      color: active ? "#ffffff" : "#9ca3af",
+                      color: active ? "#ffffff" : isLight ? "#475569" : "#9ca3af",
                       boxShadow: active
                         ? "0 4px 14px rgba(220,38,38,0.25)"
                         : "none",
@@ -291,12 +303,17 @@ export default function Badges() {
                           whileHover={{ y: -6 }}
                           className="group relative h-full text-left rounded-[4px] p-4 transition-colors duration-300 flex flex-col justify-between cursor-pointer"
                           style={{
-                            background:
-                              "linear-gradient(145deg, rgba(16, 6, 8, 0.92) 0%, rgba(7, 7, 9, 0.98) 100%)",
+                            background: isLight
+                              ? "#ffffff"
+                              : "linear-gradient(145deg, rgba(16, 6, 8, 0.92) 0%, rgba(7, 7, 9, 0.98) 100%)",
                             border: badge.featured
                               ? "1px solid rgba(220,38,38,0.45)"
+                              : isLight
+                              ? "1px solid rgba(15,23,42,0.1)"
                               : "1px solid rgba(255,255,255,0.08)",
-                            boxShadow: "0 8px 28px rgba(0,0,0,0.45)",
+                            boxShadow: isLight
+                              ? "0 8px 24px rgba(15,23,42,0.06)"
+                              : "0 8px 28px rgba(0,0,0,0.45)",
                           }}
                         >
                           {/* Hover glow border */}
@@ -313,8 +330,10 @@ export default function Badges() {
                             <div
                               className="relative w-full aspect-square rounded-[4px] overflow-hidden mb-4 flex items-center justify-center p-2"
                               style={{
-                                background: "#050507",
-                                border: "1px solid rgba(255,255,255,0.06)",
+                                background: isLight ? "#f1f5f9" : "#050507",
+                                border: isLight
+                                  ? "1px solid rgba(15,23,42,0.08)"
+                                  : "1px solid rgba(255,255,255,0.06)",
                               }}
                             >
                               <Image
@@ -331,26 +350,41 @@ export default function Badges() {
                               <span
                                 className="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-[4px] text-[11px] font-mono font-semibold"
                                 style={{
-                                  background: "rgba(220,38,38,0.12)",
+                                  background: isLight
+                                    ? "rgba(220,38,38,0.08)"
+                                    : "rgba(220,38,38,0.12)",
                                   border: "1px solid rgba(220,38,38,0.3)",
-                                  color: "#fca5a5",
+                                  color: isLight ? "#b91c1c" : "#fca5a5",
                                 }}
                               >
-                                <Icon className="w-3 h-3 text-red-400" />
+                                <Icon className="w-3 h-3 text-red-500" />
                                 {badge.issuer}
                               </span>
                             </div>
 
                             {/* Title */}
-                            <h3 className="text-sm sm:text-base font-bold text-white leading-snug group-hover:text-red-100 transition-colors">
+                            <h3
+                              className="text-sm sm:text-base font-bold leading-snug transition-colors"
+                              style={{
+                                color: isLight ? "#0f172a" : "#ffffff",
+                              }}
+                            >
                               {badge.title}
                             </h3>
                           </div>
 
                           {/* Footer metadata */}
-                          <div className="mt-4 pt-3 border-t border-white/5 flex items-center justify-between text-xs text-slate-400">
+                          <div
+                            className="mt-4 pt-3 flex items-center justify-between text-xs"
+                            style={{
+                              borderTop: isLight
+                                ? "1px solid rgba(15,23,42,0.08)"
+                                : "1px solid rgba(255,255,255,0.06)",
+                              color: isLight ? "#475569" : "#94a3b8",
+                            }}
+                          >
                             <span>{badge.category}</span>
-                            <span className="inline-flex items-center gap-1 text-red-400 font-medium group-hover:text-red-300 transition-colors">
+                            <span className="inline-flex items-center gap-1 text-red-600 dark:text-red-400 font-medium group-hover:text-red-500 transition-colors">
                               <CheckCircle2 className="w-3.5 h-3.5" />
                               Credly
                               <ExternalLink className="w-3 h-3 opacity-80" />
@@ -401,9 +435,11 @@ export default function Badges() {
                   onClick={handlePrev}
                   className="p-2 rounded-[4px] transition-all duration-200 hover:bg-[#14080a] cursor-pointer"
                   style={{
-                    background: "#0b0b0e",
-                    border: "1px solid rgba(239,68,68,0.35)",
-                    color: "#fca5a5",
+                    background: isLight ? "#ffffff" : "#0b0b0e",
+                    border: isLight
+                      ? "1px solid rgba(220,38,38,0.3)"
+                      : "1px solid rgba(239,68,68,0.35)",
+                    color: isLight ? "#dc2626" : "#fca5a5",
                   }}
                 >
                   <ChevronLeft className="w-4 h-4" />

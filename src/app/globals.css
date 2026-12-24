@@ -66,3 +66,71 @@ h1, h2, h3, h4, h5, h6 {
   scrollbar-width: thin;
   scrollbar-color: #dc2626 #000000;
 }
+
+/* ── Light Mode Theme Overrides ── */
+html[data-theme="light"] {
+  --background: #f8fafc;
+  --foreground: #0f172a;
+}
+
+html[data-theme="light"] body {
+  background: #f8fafc;
+  color: #0f172a;
+}
+
+html[data-theme="light"] main,
+html[data-theme="light"] section:not(#hero),
+html[data-theme="light"] footer {
+  background: #f8fafc !important;
+  color: #0f172a !important;
+}
+
+html[data-theme="light"] footer {
+  background: rgba(255, 255, 255, 0.92) !important;
+  color: #475569 !important;
+}
+
+html[data-theme="light"] footer span {
+  color: #0f172a !important;
+}
+
+html[data-theme="light"] #hero {
+  background: #fef2f2 !important;
+  color: #0f172a !important;
+}
+
+html[data-theme="light"] section h1,
+html[data-theme="light"] section h2,
+html[data-theme="light"] section h3,
+html[data-theme="light"] section h4,
+html[data-theme="light"] section .text-white {
+  color: #0f172a;
+}
+
+html[data-theme="light"] section .text-slate-300,
+html[data-theme="light"] section .text-slate-400,
+html[data-theme="light"] section .text-gray-300,
+html[data-theme="light"] section .text-gray-400 {
+  color: #475569;
+}
+
+html[data-theme="light"] a[class*="bg-["],
+html[data-theme="light"] button[class*="bg-["],
+html[data-theme="light"] .bg-red-600,
+html[data-theme="light"] .bg-red-700,
+html[data-theme="light"] .bg-red-800 {
+  color: #ffffff;
+}
+
+html[data-theme="light"] ::-webkit-scrollbar-track {
+  background: #f1f5f9;
+  border-left: 1px solid rgba(220, 38, 38, 0.15);
+}
+
+html[data-theme="light"] ::-webkit-scrollbar-thumb {
+  border: 2px solid #f1f5f9;
+}
+
+html[data-theme="light"] * {
+  scrollbar-color: #dc2626 #f1f5f9;
+}

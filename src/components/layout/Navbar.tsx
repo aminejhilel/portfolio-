@@ -3,9 +3,12 @@
 import { motion } from "framer-motion";
 import Link from "next/link";
 import { useState, useEffect } from "react";
-import { Menu, X } from "lucide-react";
+import { Menu, X, Sun, Moon } from "lucide-react";
+import { useTheme } from "@/components/ThemeProvider";
 
 export default function Navbar() {
+  const { theme, toggleTheme } = useTheme();
+  const isLight = theme === "light";
   const [isScrolled, setIsScrolled] = useState(false);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const [activeSection, setActiveSection] = useState("hero");
@@ -51,9 +54,10 @@ export default function Navbar() {
         isScrolled ? "py-3" : "bg-transparent py-6"
       }`}
       style={isScrolled ? {
-        background: "#070709",
-        borderBottom: "1px solid rgba(220,38,38,0.35)",
-        boxShadow: "0 8px 30px rgba(0,0,0,0.85)",
+        background: isLight ? "rgba(255,255,255,0.92)" : "#070709",
+        backdropFilter: isLight ? "blur(12px)" : undefined,
+        borderBottom: isLight ? "1px solid rgba(220,38,38,0.2)" : "1px solid rgba(220,38,38,0.35)",
+        boxShadow: isLight ? "0 8px 24px rgba(15,23,42,0.08)" : "0 8px 30px rgba(0,0,0,0.85)",
       } : {}}
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 md:px-12 flex justify-between items-center">
@@ -83,10 +87,10 @@ export default function Navbar() {
               <span
                 className="transition-colors duration-300"
                 style={{
-                  color: activeSection === link.id ? "#ef4444" : "#9ca3af",
+                  color: activeSection === link.id ? "#ef4444" : isLight ? "#475569" : "#9ca3af",
                 }}
                 onMouseEnter={(e) => { if (activeSection !== link.id) (e.target as HTMLElement).style.color = "#ef4444"; }}
-                onMouseLeave={(e) => { if (activeSection !== link.id) (e.target as HTMLElement).style.color = "#9ca3af"; }}
+                onMouseLeave={(e) => { if (activeSection !== link.id) (e.target as HTMLElement).style.color = isLight ? "#475569" : "#9ca3af"; }}
               >
                 {link.name}
               </span>
@@ -100,17 +104,31 @@ export default function Navbar() {
               )}
             </Link>
           ))}
-          <div className="flex items-center gap-4 ml-2">
+          <div className="flex items-center gap-3 ml-2">
+            <button
+              type="button"
+              onClick={toggleTheme}
+              aria-label={isLight ? "Activer le mode sombre" : "Activer le mode clair"}
+              title={isLight ? "Mode sombre" : "Mode clair"}
+              className="p-2 rounded-[4px] transition-all duration-300 cursor-pointer"
+              style={{
+                color: isLight ? "#dc2626" : "#fca5a5",
+                background: isLight ? "#ffffff" : "#0b0b0e",
+                border: isLight ? "1px solid rgba(220,38,38,0.28)" : "1px solid rgba(239,68,68,0.35)",
+              }}
+            >
+              {isLight ? <Moon size={16} /> : <Sun size={16} />}
+            </button>
             <a
               href="/cv_amine_jhilel.pdf"
               download="cv_amine_jhilel.pdf"
               target="_blank"
               rel="noopener noreferrer"
-              className="px-4 py-2 rounded-[4px] text-sm font-bold transition-all duration-300 hover:bg-[#140a0c]"
+              className="px-4 py-2 rounded-[4px] text-sm font-bold transition-all duration-300 hover:opacity-90"
               style={{
-                color: "#fca5a5",
-                background: "#0b0b0e",
-                border: "1px solid rgba(239,68,68,0.35)",
+                color: isLight ? "#dc2626" : "#fca5a5",
+                background: isLight ? "#ffffff" : "#0b0b0e",
+                border: isLight ? "1px solid rgba(220,38,38,0.3)" : "1px solid rgba(239,68,68,0.35)",
               }}
             >
               Télécharger CV
@@ -130,16 +148,31 @@ export default function Navbar() {
           </div>
         </nav>
 
-        {/* Mobile Menu Button */}
-        <button
-          type="button"
-          aria-label={isMobileMenuOpen ? "Fermer le menu" : "Ouvrir le menu"}
-          className="md:hidden p-2 -mr-2 rounded-[4px] hover:text-white transition-colors"
-          style={{ color: "#ef4444" }}
-          onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
-        >
-          {isMobileMenuOpen ? <X size={24} /> : <Menu size={24} />}
-        </button>
+        {/* Mobile Menu & Theme Controls */}
+        <div className="md:hidden flex items-center gap-2">
+          <button
+            type="button"
+            onClick={toggleTheme}
+            aria-label={isLight ? "Activer le mode sombre" : "Activer le mode clair"}
+            className="p-2 rounded-[4px] transition-colors cursor-pointer"
+            style={{
+              color: isLight ? "#dc2626" : "#fca5a5",
+              background: isLight ? "#ffffff" : "#0b0b0e",
+              border: isLight ? "1px solid rgba(220,38,38,0.28)" : "1px solid rgba(239,68,68,0.35)",
+            }}
+          >
+            {isLight ? <Moon size={18} /> : <Sun size={18} />}
+          </button>
+          <button
+            type="button"
+            aria-label={isMobileMenuOpen ? "Fermer le menu" : "Ouvrir le menu"}
+            className="p-2 -mr-2 rounded-[4px] hover:text-white transition-colors"
+            style={{ color: "#ef4444" }}
+            onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
+          >
+            {isMobileMenuOpen ? <X size={24} /> : <Menu size={24} />}
+          </button>
+        </div>
       </div>
 
       {/* Mobile Nav */}
@@ -149,8 +182,8 @@ export default function Navbar() {
           animate={{ opacity: 1, y: 0 }}
           className="md:hidden absolute top-full left-0 right-0 shadow-2xl p-5 sm:p-6 flex flex-col gap-3"
           style={{
-            background: "#070709",
-            borderBottom: "1px solid rgba(220,38,38,0.35)",
+            background: isLight ? "#ffffff" : "#070709",
+            borderBottom: isLight ? "1px solid rgba(220,38,38,0.2)" : "1px solid rgba(220,38,38,0.35)",
           }}
         >
           {navLinks.map((link) => (
@@ -161,7 +194,7 @@ export default function Navbar() {
               className="font-medium py-2.5 border-b transition-colors text-sm"
               style={{
                 borderColor: "rgba(220,38,38,0.15)",
-                color: activeSection === link.id ? "#ef4444" : "#9ca3af",
+                color: activeSection === link.id ? "#ef4444" : isLight ? "#475569" : "#9ca3af",
               }}
             >
               {link.name}

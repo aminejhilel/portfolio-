@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Plus_Jakarta_Sans, Syne, JetBrains_Mono, Dancing_Script, Anton } from "next/font/google";
 import "./globals.css";
 import DotGridBackground from "@/components/DotGridBackground";
+import { ThemeProvider } from "@/components/ThemeProvider";
 
 const jakarta = Plus_Jakarta_Sans({
   variable: "--font-jakarta",
@@ -54,7 +55,9 @@ export default function RootLayout({
       className={`${jakarta.variable} ${syne.variable} ${jetbrainsMono.variable} ${dancingScript.variable} ${anton.variable} h-full antialiased`}
     >
       <body className="min-h-full flex flex-col">
-        <DotGridBackground>{children}</DotGridBackground>
+        <ThemeProvider>
+          <DotGridBackground>{children}</DotGridBackground>
+        </ThemeProvider>
       </body>
     </html>
   );

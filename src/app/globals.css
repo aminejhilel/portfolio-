@@ -169,3 +169,18 @@ html[data-theme="light"] ::-webkit-scrollbar-thumb {
 html[data-theme="light"] * {
   scrollbar-color: #dc2626 #f1f5f9;
 }
+
+/* ── Circular Theme View Transition ── */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+
+::view-transition-old(root) {
+  z-index: 1;
+}
+
+::view-transition-new(root) {
+  z-index: 9999;
+}

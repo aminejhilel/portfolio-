@@ -107,17 +107,15 @@ export default function Navbar() {
           <div className="flex items-center gap-3 ml-2">
             <button
               type="button"
-              onClick={toggleTheme}
+              onClick={(e) => toggleTheme(e)}
               aria-label={isLight ? "Activer le mode sombre" : "Activer le mode clair"}
               title={isLight ? "Mode sombre" : "Mode clair"}
-              className="p-2 rounded-[4px] transition-all duration-300 cursor-pointer"
+              className="p-2 transition-transform duration-300 hover:scale-110 cursor-pointer bg-transparent border-0"
               style={{
                 color: isLight ? "#dc2626" : "#fca5a5",
-                background: isLight ? "#ffffff" : "#0b0b0e",
-                border: isLight ? "1px solid rgba(220,38,38,0.28)" : "1px solid rgba(239,68,68,0.35)",
               }}
             >
-              {isLight ? <Moon size={16} /> : <Sun size={16} />}
+              {isLight ? <Moon size={18} /> : <Sun size={18} />}
             </button>
             <a
               href="/cv_amine_jhilel.pdf"
@@ -152,16 +150,14 @@ export default function Navbar() {
         <div className="md:hidden flex items-center gap-2">
           <button
             type="button"
-            onClick={toggleTheme}
+            onClick={(e) => toggleTheme(e)}
             aria-label={isLight ? "Activer le mode sombre" : "Activer le mode clair"}
-            className="p-2 rounded-[4px] transition-colors cursor-pointer"
+            className="p-2 transition-transform duration-300 hover:scale-110 cursor-pointer bg-transparent border-0"
             style={{
               color: isLight ? "#dc2626" : "#fca5a5",
-              background: isLight ? "#ffffff" : "#0b0b0e",
-              border: isLight ? "1px solid rgba(220,38,38,0.28)" : "1px solid rgba(239,68,68,0.35)",
             }}
           >
-            {isLight ? <Moon size={18} /> : <Sun size={18} />}
+            {isLight ? <Moon size={19} /> : <Sun size={19} />}
           </button>
           <button
             type="button"

@@ -38,6 +38,28 @@ export interface TimelineItem {
 /* ─── Data ─── */
 const TIMELINE: TimelineItem[] = [
   {
+    id: "supmti-licence",
+    category: "education",
+    period: "En cours",
+    title: "Étudiant en Licence",
+    subtitle: "SupMTI — École Supérieure de Management, Télécommunication et d'Informatique",
+    description:
+      "Poursuite du cursus en Licence à SupMTI pour approfondir l'ingénierie logicielle, les systèmes d'information et la gestion de projets IT.",
+    highlights: [
+      "Approfondissement en génie logiciel et architectures web modernes",
+      "Systèmes d'information, bases de données et réseaux avancés",
+      "Conduite de projets informatiques et méthodologies agiles",
+    ],
+    badges: [
+      { label: "Licence", kind: "diploma" },
+      { label: "SupMTI", kind: "diploma" },
+      { label: "En cours", kind: "cert" },
+    ],
+    side: "right",
+    accentColor: "#dc2626",
+    icon: GraduationCap,
+  },
+  {
     id: "emig-diploma",
     category: "education",
     period: "2024 – 2026",

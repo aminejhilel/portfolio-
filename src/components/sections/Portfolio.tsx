@@ -56,6 +56,15 @@ const MOCK_PROJECTS = [
     imageUrl: "/projects/facetrackai.svg",
     category: "AI",
     liveLink: "https://euphonious-tartufo-ff373f.netlify.app/",
+  },
+  {
+    id: 6,
+    title: "Pócimas Restaurante",
+    description: "Application web de restauration gastronomique : menu interactif, gestion des réservations de tables et espace client.",
+    techStack: ["PHP", "TypeScript", "Blade", "HTML", "JavaScript", "SCSS", "CSS"],
+    imageUrl: "/projects/pocimas.jpg",
+    category: "Fullstack",
+    githubLink: "https://github.com/aminejhilel/restaurant-pocimas",
   }
 ];
 

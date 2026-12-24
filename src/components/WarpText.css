@@ -1,0 +1,17 @@
+.warp-text {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  min-height: 110px;
+  overflow: visible;
+  -webkit-user-select: none;
+  user-select: none;
+}
+
+.warp-text__fallback {
+  display: inline-block;
+  text-align: center;
+  white-space: pre;
+}

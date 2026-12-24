@@ -7,7 +7,7 @@ import { ArrowRight, GraduationCap, Sparkles } from "lucide-react";
 import { useTheme } from "@/components/ThemeProvider";
 
 const ParticleRays = dynamic(() => import("../ParticleRays"), { ssr: false });
-const DepthText = dynamic(() => import("../DepthText"), { ssr: false });
+const WarpText = dynamic(() => import("../WarpText"), { ssr: false });
 
 const TECH_HIGHLIGHTS = ["Next.js", "React", "TypeScript", "UI / UX"];
 
@@ -148,22 +148,16 @@ export default function Hero() {
                 "radial-gradient(circle, rgba(220,38,38,0.45) 0%, transparent 70%)",
             }}
           />
-          <DepthText
+          <WarpText
             text="AMINE JHILEL"
-            layers={30}
-            depth={2.2}
-            faceColor={isLight ? "#0f172a" : "#ffffff"}
-            depthColor="#dc2626"
+            color={isLight ? "#0f172a" : "#ffffff"}
             fontSize="clamp(2.5rem, 10vw, 6.8rem)"
             fontWeight={400}
-            style={{ fontFamily: "var(--font-anton), sans-serif", letterSpacing: "0.04em" }}
-            tilt={8}
-            autoOrbit={true}
-            orbitSpeed={0.3}
-            pointerTracking={true}
-            hoverPush={0.25}
-            float={true}
-            shadow={true}
+            fontFamily="var(--font-anton), sans-serif"
+            letterSpacing="0.04em"
+            chromatic={0.35}
+            lens="bulge"
+            className="w-full h-24 sm:h-32 md:h-40"
           />
         </motion.div>
 

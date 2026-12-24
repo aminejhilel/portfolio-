@@ -341,9 +341,9 @@ function TimelineCard({ item, index }: { item: TimelineItem; index: number }) {
             transition={{ type: "spring", stiffness: 350, damping: 20, delay: 0.15 }}
             className="relative w-10 h-10 rounded-full flex items-center justify-center cursor-pointer group"
             style={{
-              background: "#030712",
+              background: "var(--background, #030712)",
               border: `2px solid ${item.accentColor}`,
-              boxShadow: `0 0 20px ${item.accentColor}66, inset 0 0 10px ${item.accentColor}33`,
+              boxShadow: `0 0 20px ${item.accentColor}44`,
             }}
           >
             {/* Center Icon inside Node */}

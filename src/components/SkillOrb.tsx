@@ -1,6 +1,7 @@
 "use client";
 
 import React from "react";
+import { useTheme } from "./ThemeProvider";
 import {
   SiHtml5, SiCss, SiTailwindcss, SiJavascript, SiReact, SiNextdotjs,
   SiPhp, SiPython, SiLaravel, SiMysql, SiSqlite,
@@ -78,6 +79,8 @@ export default function SkillOrb({
   iconBg: string;
   iconBorder: string;
 }) {
+  const { theme } = useTheme();
+  const isLight = theme === "light";
   const radius = 115;
   const centralIconRadius = 38;
   const svgSize = 290;
@@ -112,7 +115,7 @@ export default function SkillOrb({
               <line
                 key={i}
                 x1={x1} y1={y1} x2={x2} y2={y2}
-                stroke="rgba(255,255,255,0.12)"
+                stroke={isLight ? "rgba(15,23,42,0.14)" : "rgba(255,255,255,0.12)"}
                 strokeWidth={1}
               />
             );
@@ -154,8 +157,10 @@ export default function SkillOrb({
                 style={{
                   transform: "translate(-50%,-50%)",
                   width: 72,
-                  background: "rgba(10,10,10,0.85)",
-                  border: "1px solid rgba(255,255,255,0.1)",
+                  background: isLight ? "#f8fafc" : "rgba(10,10,10,0.85)",
+                  border: isLight
+                    ? "1px solid rgba(15,23,42,0.1)"
+                    : "1px solid rgba(255,255,255,0.1)",
                   boxShadow: "none",
                   animationDelay: `${i * 0.25}s`,
                 }}
@@ -166,7 +171,7 @@ export default function SkillOrb({
                 <span
                   className="text-center leading-none font-medium"
                   style={{
-                    color: "rgba(255,255,255,0.75)",
+                    color: isLight ? "#334155" : "rgba(255,255,255,0.75)",
                     fontSize: "9px",
                     whiteSpace: "nowrap",
                   }}

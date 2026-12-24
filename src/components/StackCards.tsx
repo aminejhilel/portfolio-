@@ -3,6 +3,7 @@
 import React, { useState, useRef, useCallback } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import SkillOrb from "./SkillOrb";
+import { useTheme } from "./ThemeProvider";
 import {
   Code2,
   Layout,
@@ -216,6 +217,8 @@ const ALL_TECH_ITEMS = [
 ];
 
 export default function StackCards() {
+  const { theme } = useTheme();
+  const isLight = theme === "light";
   const containerRef = useRef<HTMLDivElement>(null);
   const [activeCategory, setActiveCategory] = useState<CategoryKey>("all");
   const [viewMode, setViewMode] = useState<"orb" | "grid">("orb");
@@ -376,11 +379,15 @@ export default function StackCards() {
                     key={card.id}
                     className="flex-none w-[86vw] max-w-[330px] sm:w-[350px] sm:max-w-none md:w-[380px] snap-center p-4 sm:p-6 rounded-[4px] relative overflow-hidden"
                     style={{
-                      background:
-                        "linear-gradient(180deg, #0e0a0b 0%, #070607 100%)",
-                      border: `1px solid ${card.accentColor}40`,
-                      boxShadow:
-                        "0 16px 40px -12px rgba(0,0,0,0.85), inset 0 1px 0 0 rgba(255,255,255,0.06)",
+                      background: isLight
+                        ? "#ffffff"
+                        : "linear-gradient(180deg, #0e0a0b 0%, #070607 100%)",
+                      border: isLight
+                        ? `1px solid ${card.accentColor}35`
+                        : `1px solid ${card.accentColor}40`,
+                      boxShadow: isLight
+                        ? "0 12px 32px rgba(15,23,42,0.08)"
+                        : "0 16px 40px -12px rgba(0,0,0,0.85), inset 0 1px 0 0 rgba(255,255,255,0.06)",
                     }}
                   >
                     {/* Top Specular Rim */}
@@ -414,10 +421,16 @@ export default function StackCards() {
                         >
                           {card.tag}
                         </span>
-                        <h3 className="text-lg md:text-xl font-extrabold text-white tracking-tight">
+                        <h3
+                          className="text-lg md:text-xl font-extrabold tracking-tight"
+                          style={{ color: isLight ? "#0f172a" : "#ffffff" }}
+                        >
                           {card.title}
                         </h3>
-                        <p className="text-xs text-slate-400 mt-1 leading-relaxed">
+                        <p
+                          className="text-xs mt-1 leading-relaxed"
+                          style={{ color: isLight ? "#475569" : "#94a3b8" }}
+                        >
                           {card.subtitle}
                         </p>
                       </div>
@@ -509,9 +522,15 @@ export default function StackCards() {
                 transition={{ duration: 0.3, delay: idx * 0.03 }}
                 className="relative overflow-hidden rounded-[4px] p-4 flex flex-col items-center justify-center text-center"
                 style={{
-                  background: "linear-gradient(180deg, #0d0a0b 0%, #070607 100%)",
-                  border: "1px solid rgba(255,255,255,0.1)",
-                  boxShadow: "0 8px 24px rgba(0,0,0,0.65)",
+                  background: isLight
+                    ? "#ffffff"
+                    : "linear-gradient(180deg, #0d0a0b 0%, #070607 100%)",
+                  border: isLight
+                    ? "1px solid rgba(15,23,42,0.1)"
+                    : "1px solid rgba(255,255,255,0.1)",
+                  boxShadow: isLight
+                    ? "0 8px 20px rgba(15,23,42,0.06)"
+                    : "0 8px 24px rgba(0,0,0,0.65)",
                 }}
               >
                 <div
@@ -525,10 +544,16 @@ export default function StackCards() {
                   {item.icon}
                 </div>
 
-                <div className="font-bold text-white text-sm tracking-tight mb-1">
+                <div
+                  className="font-bold text-sm tracking-tight mb-1"
+                  style={{ color: isLight ? "#0f172a" : "#ffffff" }}
+                >
                   {item.name}
                 </div>
-                <div className="text-[10px] font-medium text-slate-400 tracking-wide uppercase">
+                <div
+                  className="text-[10px] font-medium tracking-wide uppercase"
+                  style={{ color: isLight ? "#64748b" : "#94a3b8" }}
+                >
                   {item.category}
                 </div>
               </motion.div>

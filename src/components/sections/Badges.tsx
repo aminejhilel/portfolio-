@@ -3,7 +3,9 @@
 import { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import Image from "next/image";
-import { Award, ShieldCheck, Code2, X, CheckCircle2 } from "lucide-react";
+import { ShieldCheck, Code2, CheckCircle2, ExternalLink } from "lucide-react";
+
+const CREDLY_URL = "https://www.credly.com/users/amine-jhilel/edit/badges/credly";
 
 type IssuerFilter = "all" | "ibm" | "cisco";
 
@@ -102,7 +104,6 @@ const FILTERS: { key: IssuerFilter; label: string; count: number }[] = [
 
 export default function Badges() {
   const [filter, setFilter] = useState<IssuerFilter>("all");
-  const [selectedBadge, setSelectedBadge] = useState<BadgeItem | null>(null);
 
   const visibleBadges =
     filter === "all"
@@ -198,11 +199,12 @@ export default function Badges() {
               const Icon =
                 badge.issuerKey === "cisco" ? Code2 : ShieldCheck;
               return (
-                <motion.button
+                <motion.a
                   key={badge.id}
                   layout
-                  type="button"
-                  onClick={() => setSelectedBadge(badge)}
+                  href={CREDLY_URL}
+                  target="_blank"
+                  rel="noopener noreferrer"
                   initial={{ opacity: 0, y: 20 }}
                   whileInView={{ opacity: 1, y: 0 }}
                   exit={{ opacity: 0, scale: 0.95 }}
@@ -269,75 +271,18 @@ export default function Badges() {
                   {/* Footer metadata */}
                   <div className="mt-4 pt-3 border-t border-white/5 flex items-center justify-between text-xs text-slate-400">
                     <span>{badge.category}</span>
-                    <span className="inline-flex items-center gap-1 text-red-400 font-medium">
+                    <span className="inline-flex items-center gap-1 text-red-400 font-medium group-hover:text-red-300 transition-colors">
                       <CheckCircle2 className="w-3.5 h-3.5" />
-                      Vérifié
+                      Credly
+                      <ExternalLink className="w-3 h-3 opacity-80" />
                     </span>
                   </div>
-                </motion.button>
+                </motion.a>
               );
             })}
           </AnimatePresence>
         </motion.div>
       </div>
-
-      {/* Lightbox Modal */}
-      <AnimatePresence>
-        {selectedBadge && (
-          <motion.div
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-            onClick={() => setSelectedBadge(null)}
-            className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/85 backdrop-blur-sm"
-          >
-            <motion.div
-              initial={{ scale: 0.92, opacity: 0 }}
-              animate={{ scale: 1, opacity: 1 }}
-              exit={{ scale: 0.92, opacity: 0 }}
-              onClick={(e) => e.stopPropagation()}
-              className="relative max-w-md w-full rounded-[4px] p-5 sm:p-6"
-              style={{
-                background: "#09090c",
-                border: "1px solid rgba(220,38,38,0.45)",
-                boxShadow: "0 20px 60px rgba(0,0,0,0.85)",
-              }}
-            >
-              <button
-                type="button"
-                aria-label="Fermer"
-                onClick={() => setSelectedBadge(null)}
-                className="absolute top-3 right-3 p-1.5 rounded-[4px] text-slate-400 hover:text-white hover:bg-white/10 transition-colors cursor-pointer"
-              >
-                <X className="w-5 h-5" />
-              </button>
-
-              <div className="w-full aspect-square rounded-[4px] overflow-hidden mb-4 bg-[#050507] border border-white/10 p-3 flex items-center justify-center">
-                <Image
-                  src={selectedBadge.imageUrl}
-                  alt={selectedBadge.title}
-                  width={600}
-                  height={600}
-                  className="w-full h-full object-contain"
-                />
-              </div>
-
-              <div className="flex items-center gap-2 mb-2">
-                <Award className="w-4 h-4 text-red-500" />
-                <span className="text-xs font-mono text-red-400 uppercase tracking-wider">
-                  {selectedBadge.issuer}
-                </span>
-              </div>
-              <h3 className="text-lg font-bold text-white mb-1">
-                {selectedBadge.title}
-              </h3>
-              <p className="text-xs text-slate-400">
-                Catégorie : {selectedBadge.category}
-              </p>
-            </motion.div>
-          </motion.div>
-        )}
-      </AnimatePresence>
     </section>
   );
 }

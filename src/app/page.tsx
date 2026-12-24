@@ -8,6 +8,7 @@ const About       = dynamic(() => import("@/components/sections/About"));
 const AboutSkills = dynamic(() => import("@/components/sections/AboutSkills"));
 const Journey     = dynamic(() => import("@/components/sections/Journey"));
 const Portfolio   = dynamic(() => import("@/components/sections/Portfolio"));
+const Badges      = dynamic(() => import("@/components/sections/Badges"));
 const Contact     = dynamic(() => import("@/components/sections/Contact"));
 
 export default function Home() {
@@ -22,6 +23,7 @@ export default function Home() {
         <AboutSkills />
         <Journey />
         <Portfolio />
+        <Badges />
         <Contact />
       </div>
 

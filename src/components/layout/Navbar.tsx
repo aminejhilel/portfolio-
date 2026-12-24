@@ -19,7 +19,7 @@ export default function Navbar() {
   }, []);
 
   useEffect(() => {
-    const sections = ["hero", "about", "skills", "journey", "projects", "contact"];
+    const sections = ["hero", "about", "skills", "journey", "projects", "badges", "contact"];
     const observers: IntersectionObserver[] = [];
 
     sections.forEach((id) => {
@@ -41,6 +41,7 @@ export default function Navbar() {
     { name: "Skills", href: "#skills", id: "skills" },
     { name: "Parcours", href: "#journey", id: "journey" },
     { name: "Portfolio", href: "#projects", id: "projects" },
+    { name: "Badges", href: "#badges", id: "badges" },
     { name: "Contact", href: "#contact", id: "contact" },
   ];
 

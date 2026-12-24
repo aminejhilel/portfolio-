@@ -69,7 +69,7 @@ export default function Contact() {
             <span
               className="text-sm font-bold tracking-widest text-red-500"
             >
-              05.
+              06.
             </span>
             <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold text-white tracking-tight">Contact</h2>
           </div>

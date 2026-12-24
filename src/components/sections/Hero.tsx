@@ -3,11 +3,12 @@
 import { motion } from "framer-motion";
 import dynamic from "next/dynamic";
 import ShimmerButton from "../ui/ShimmerButton";
-import { ArrowRight, GraduationCap, Sparkles } from "lucide-react";
+import { ArrowRight, GraduationCap } from "lucide-react";
 import { useTheme } from "@/components/ThemeProvider";
 
 const ParticleRays = dynamic(() => import("../ParticleRays"), { ssr: false });
 const WarpText = dynamic(() => import("../WarpText"), { ssr: false });
+const StrokeText = dynamic(() => import("../StrokeText"), { ssr: false });
 
 const TECH_HIGHLIGHTS = ["Next.js", "React", "TypeScript", "UI / UX"];
 
@@ -163,22 +164,27 @@ export default function Hero() {
 
         {/* Role Subtitle */}
         <motion.div
-          className="flex flex-wrap items-center justify-center gap-3 text-xs sm:text-sm md:text-base tracking-[0.22em] uppercase font-medium"
+          className="w-full max-w-3xl h-10 sm:h-12 md:h-14 flex items-center justify-center"
           initial={{ opacity: 0, y: 10 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.8, delay: 0.35 }}
         >
-          <span style={{ color: isLight ? "#334155" : "#d4d4d8" }}>
-            Full-Stack Developer
-          </span>
-          <span className="text-red-500/80">•</span>
-          <span
-            className="inline-flex items-center gap-1.5 font-semibold"
-            style={{ color: isLight ? "#dc2626" : "#f87171" }}
-          >
-            <Sparkles className="w-3.5 h-3.5 text-red-500" />
-            UI &amp; UX Designer
-          </span>
+          <StrokeText
+            text="FULL-STACK DEVELOPER  •  UI & UX DESIGNER"
+            strokeColor="#ef4444"
+            fillColor={isLight ? "#0f172a" : "#e4e4e7"}
+            strokeWidth={1.1}
+            drawDuration={1.8}
+            fillDelay={0.15}
+            stagger={0.03}
+            trigger="loop"
+            fillMode="wipe"
+            wipeFrom="left"
+            fontSize={28}
+            fontWeight={700}
+            letterSpacing={3}
+            className="w-full h-full"
+          />
         </motion.div>
 
         {/* Hairline Gradient Divider */}

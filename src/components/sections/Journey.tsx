@@ -254,7 +254,21 @@ function TimelineCard({ item, index }: { item: TimelineItem; index: number }) {
               background: isLight
                 ? "#ffffff"
                 : "linear-gradient(145deg, rgba(16, 6, 8, 0.94) 0%, rgba(7, 7, 9, 0.98) 100%)",
-              border: `1px solid ${
+              borderTop: `1px solid ${
+                isHovered
+                  ? `${item.accentColor}77`
+                  : isLight
+                  ? "rgba(15, 23, 42, 0.1)"
+                  : "rgba(255, 255, 255, 0.08)"
+              }`,
+              borderRight: `1px solid ${
+                isHovered
+                  ? `${item.accentColor}77`
+                  : isLight
+                  ? "rgba(15, 23, 42, 0.1)"
+                  : "rgba(255, 255, 255, 0.08)"
+              }`,
+              borderBottom: `1px solid ${
                 isHovered
                   ? `${item.accentColor}77`
                   : isLight
@@ -345,7 +359,13 @@ function TimelineCard({ item, index }: { item: TimelineItem; index: number }) {
                 className="relative z-10 mb-5 space-y-2 rounded-none p-3.5"
                 style={{
                   background: isLight ? "#f8fafc" : "rgba(2, 6, 23, 0.55)",
-                  border: isLight
+                  borderTop: isLight
+                    ? "1px solid rgba(15, 23, 42, 0.08)"
+                    : "1px solid rgba(255, 255, 255, 0.06)",
+                  borderRight: isLight
+                    ? "1px solid rgba(15, 23, 42, 0.08)"
+                    : "1px solid rgba(255, 255, 255, 0.06)",
+                  borderBottom: isLight
                     ? "1px solid rgba(15, 23, 42, 0.08)"
                     : "1px solid rgba(255, 255, 255, 0.06)",
                   borderLeft: `2px solid ${item.accentColor}88`,

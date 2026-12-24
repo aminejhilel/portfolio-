@@ -14,6 +14,7 @@ import {
   Layers,
   ChevronRight,
 } from "lucide-react";
+import { useTheme } from "@/components/ThemeProvider";
 
 /* ─── Types ─── */
 export type JourneyCategory = "all" | "education" | "experience";
@@ -180,6 +181,8 @@ const METRICS = [
 
 /* ─── Card Component ─── */
 function TimelineCard({ item, index }: { item: TimelineItem; index: number }) {
+  const { theme } = useTheme();
+  const isLight = theme === "light";
   const cardRef = useRef<HTMLDivElement>(null);
   const inView = useInView(cardRef, { once: true, margin: "-60px" });
   const IconComponent = item.icon;
@@ -219,48 +222,60 @@ function TimelineCard({ item, index }: { item: TimelineItem; index: number }) {
           }`}
         >
           <motion.div
-            ref={cardRef}
             onMouseMove={handleMouseMove}
             onMouseEnter={() => setIsHovered(true)}
             onMouseLeave={() => setIsHovered(false)}
-            whileHover={{ y: -4, scale: 1.01 }}
+            whileHover={{ y: -4 }}
             transition={{ type: "spring", stiffness: 350, damping: 25 }}
-            className="group relative overflow-hidden rounded-2xl p-6 transition-all duration-300"
+            className="group relative overflow-hidden rounded-none p-6 transition-all duration-300"
             style={{
-              background:
-                "linear-gradient(145deg, rgba(20, 5, 7, 0.8) 0%, rgba(10, 3, 4, 0.9) 100%)",
-              border: `1px solid ${isHovered ? `${item.accentColor}66` : "rgba(255, 255, 255, 0.08)"}`,
-              backdropFilter: "blur(16px)",
+              background: isLight
+                ? "#ffffff"
+                : "linear-gradient(145deg, rgba(16, 6, 8, 0.94) 0%, rgba(7, 7, 9, 0.98) 100%)",
+              border: `1px solid ${
+                isHovered
+                  ? `${item.accentColor}77`
+                  : isLight
+                  ? "rgba(15, 23, 42, 0.1)"
+                  : "rgba(255, 255, 255, 0.08)"
+              }`,
+              borderLeft: `3px solid ${item.accentColor}`,
               boxShadow: isHovered
-                ? `0 12px 36px -8px ${item.accentColor}33, 0 0 20px rgba(0,0,0,0.6)`
-                : "0 8px 32px rgba(0, 0, 0, 0.4)",
+                ? isLight
+                  ? `0 16px 36px -8px ${item.accentColor}22, 0 8px 20px rgba(15,23,42,0.08)`
+                  : `0 14px 36px -8px ${item.accentColor}33, 0 0 24px rgba(0,0,0,0.65)`
+                : isLight
+                ? "0 8px 24px rgba(15, 23, 42, 0.05)"
+                : "0 8px 32px rgba(0, 0, 0, 0.45)",
             }}
           >
+            {/* Sharp Top Specular Edge */}
+            <div
+              className="absolute top-0 left-0 right-0 h-[2px] pointer-events-none"
+              style={{
+                background: `linear-gradient(90deg, ${item.accentColor}, transparent 75%)`,
+                opacity: isHovered ? 1 : 0.65,
+              }}
+            />
+
             {/* Cursor Spotlight Glow Overlay */}
             <div
-              className="pointer-events-none absolute -inset-px rounded-2xl opacity-0 transition-opacity duration-300 group-hover:opacity-100"
+              className="pointer-events-none absolute -inset-px opacity-0 transition-opacity duration-300 group-hover:opacity-100"
               style={{
                 background: isHovered
-                  ? `radial-gradient(450px circle at ${mousePos.x}px ${mousePos.y}px, ${item.accentColor}1c, transparent 80%)`
+                  ? `radial-gradient(420px circle at ${mousePos.x}px ${mousePos.y}px, ${item.accentColor}${isLight ? "0e" : "1c"}, transparent 75%)`
                   : "none",
               }}
             />
 
-            {/* Glowing Corner Background Graphic */}
-            <div
-              className="absolute top-0 right-0 w-32 h-32 rounded-full pointer-events-none filter blur-2xl opacity-20 transition-opacity duration-500 group-hover:opacity-40"
-              style={{ background: item.accentColor }}
-            />
-
-            {/* Header: Period Pill & Icon */}
-            <div className="flex items-center justify-between gap-3 mb-4">
+            {/* Header: Period Tag & Icon */}
+            <div className="relative z-10 flex items-center justify-between gap-3 mb-4">
               <div
-                className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-mono font-semibold tracking-wider"
+                className="inline-flex items-center gap-1.5 px-3 py-1 rounded-none text-xs font-mono font-semibold tracking-wider"
                 style={{
-                  background: `${item.accentColor}18`,
-                  border: `1px solid ${item.accentColor}44`,
-                  color: item.accentColor,
-                  boxShadow: `0 0 12px ${item.accentColor}20`,
+                  background: isLight ? "#fef2f2" : `${item.accentColor}18`,
+                  border: `1px solid ${item.accentColor}${isLight ? "40" : "44"}`,
+                  color: isLight ? "#b91c1c" : item.accentColor,
                 }}
               >
                 <Calendar className="w-3.5 h-3.5" />
@@ -269,11 +284,11 @@ function TimelineCard({ item, index }: { item: TimelineItem; index: number }) {
 
               {/* Icon Badge */}
               <div
-                className="w-8 h-8 rounded-lg flex items-center justify-center transition-transform duration-300 group-hover:scale-110"
+                className="w-9 h-9 rounded-none flex items-center justify-center transition-transform duration-300 group-hover:scale-105"
                 style={{
-                  background: `${item.accentColor}1a`,
-                  border: `1px solid ${item.accentColor}35`,
-                  color: item.accentColor,
+                  background: isLight ? "#fef2f2" : `${item.accentColor}1a`,
+                  border: `1px solid ${item.accentColor}${isLight ? "35" : "40"}`,
+                  color: isLight ? "#dc2626" : item.accentColor,
                 }}
               >
                 <IconComponent className="w-4 h-4" />
@@ -281,23 +296,45 @@ function TimelineCard({ item, index }: { item: TimelineItem; index: number }) {
             </div>
 
             {/* Title & Subtitle */}
-            <h3 className="text-xl font-bold text-white mb-1 tracking-tight group-hover:text-red-100 transition-colors">
+            <h3
+              className="relative z-10 text-lg sm:text-xl font-bold mb-1 tracking-tight transition-colors"
+              style={{ color: isLight ? "#0f172a" : "#ffffff" }}
+            >
               {item.title}
             </h3>
-            <p className="text-sm font-medium text-slate-400 mb-3 flex items-center gap-1.5">
+            <p
+              className="relative z-10 text-xs sm:text-sm font-semibold mb-3 flex items-center gap-1.5"
+              style={{ color: isLight ? "#dc2626" : "#94a3b8" }}
+            >
               <span>{item.subtitle}</span>
             </p>
 
             {/* Description */}
-            <p className="text-sm text-slate-300/85 leading-relaxed mb-4">
+            <p
+              className="relative z-10 text-sm leading-relaxed mb-4"
+              style={{ color: isLight ? "#334155" : "rgba(203,213,225,0.88)" }}
+            >
               {item.description}
             </p>
 
             {/* Highlights List */}
             {item.highlights && item.highlights.length > 0 && (
-              <div className="mb-5 space-y-2 bg-slate-950/40 rounded-xl p-3.5 border border-white/5">
+              <div
+                className="relative z-10 mb-5 space-y-2 rounded-none p-3.5"
+                style={{
+                  background: isLight ? "#f8fafc" : "rgba(2, 6, 23, 0.55)",
+                  border: isLight
+                    ? "1px solid rgba(15, 23, 42, 0.08)"
+                    : "1px solid rgba(255, 255, 255, 0.06)",
+                  borderLeft: `2px solid ${item.accentColor}88`,
+                }}
+              >
                 {item.highlights.map((h, i) => (
-                  <div key={i} className="flex items-start gap-2 text-xs text-slate-300">
+                  <div
+                    key={i}
+                    className="flex items-start gap-2 text-xs leading-relaxed"
+                    style={{ color: isLight ? "#1e293b" : "#cbd5e1" }}
+                  >
                     <CheckCircle2
                       className="w-3.5 h-3.5 shrink-0 mt-0.5"
                       style={{ color: item.accentColor }}
@@ -309,20 +346,26 @@ function TimelineCard({ item, index }: { item: TimelineItem; index: number }) {
             )}
 
             {/* Badges */}
-            <div className="flex flex-wrap gap-2 pt-1 border-t border-white/5">
+            <div
+              className="relative z-10 flex flex-wrap gap-2 pt-3"
+              style={{
+                borderTop: isLight
+                  ? "1px solid rgba(15, 23, 42, 0.08)"
+                  : "1px solid rgba(255, 255, 255, 0.07)",
+              }}
+            >
               {item.badges.map((badge, i) => {
                 const s = BADGE_STYLES[badge.kind];
                 return (
                   <motion.span
                     key={i}
-                    className="px-2.5 py-1 rounded-md text-[11px] font-semibold tracking-wide"
+                    className="px-2.5 py-1 rounded-none text-[11px] font-mono font-semibold tracking-wide uppercase"
                     style={{
-                      background: s.bg,
-                      border: `1px solid ${s.border}`,
-                      color: s.text,
-                      boxShadow: `0 0 8px ${s.glow}`,
+                      background: isLight ? "#fef2f2" : s.bg,
+                      border: `1px solid ${isLight ? "rgba(220,38,38,0.28)" : s.border}`,
+                      color: isLight ? "#991b1b" : s.text,
                     }}
-                    whileHover={{ scale: 1.06 }}
+                    whileHover={{ y: -1 }}
                     transition={{ type: "spring", stiffness: 400 }}
                   >
                     {badge.label}
@@ -413,7 +456,7 @@ export default function Journey() {
             </div>
 
             {/* Filter Tabs */}
-            <div className="flex items-center gap-2 p-1.5 rounded-xl bg-slate-900/80 border border-white/10 backdrop-blur-md shrink-0">
+            <div className="flex items-center gap-2 p-1.5 rounded-none bg-slate-900/80 border border-white/10 backdrop-blur-md shrink-0">
               {[
                 { id: "all", label: "Tous", icon: Layers },
                 { id: "education", label: "Éducation", icon: GraduationCap },
@@ -425,14 +468,14 @@ export default function Journey() {
                   <button
                     key={tab.id}
                     onClick={() => setActiveCategory(tab.id as JourneyCategory)}
-                    className={`relative flex items-center gap-2 px-4 py-2 rounded-lg text-xs font-semibold transition-all duration-300 ${
+                    className={`relative flex items-center gap-2 px-4 py-2 rounded-none text-xs font-semibold transition-all duration-300 cursor-pointer ${
                       isActive ? "text-white" : "text-slate-400 hover:text-slate-200"
                     }`}
                   >
                     {isActive && (
                       <motion.div
                         layoutId="activeTabGlow"
-                        className="absolute inset-0 rounded-lg bg-gradient-to-r from-red-600 to-rose-700 shadow-lg shadow-red-500/25"
+                        className="absolute inset-0 rounded-none bg-gradient-to-r from-red-600 to-rose-700 shadow-lg shadow-red-500/25"
                         transition={{ type: "spring", stiffness: 400, damping: 30 }}
                       />
                     )}
@@ -461,10 +504,10 @@ export default function Journey() {
             return (
               <div
                 key={idx}
-                className="relative overflow-hidden rounded-xl p-4 flex items-center gap-4 bg-slate-900/40 border border-white/5 backdrop-blur-sm group hover:border-white/15 transition-all"
+                className="relative overflow-hidden rounded-none p-4 flex items-center gap-4 bg-slate-900/40 border border-white/5 backdrop-blur-sm group hover:border-white/15 transition-all"
               >
                 <div
-                  className="w-12 h-12 rounded-xl flex items-center justify-center shrink-0"
+                  className="w-12 h-12 rounded-none flex items-center justify-center shrink-0"
                   style={{
                     background: `${m.color}15`,
                     border: `1px solid ${m.color}30`,

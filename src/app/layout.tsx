@@ -1,42 +1,7 @@
 import type { Metadata } from "next";
-import { Plus_Jakarta_Sans, Syne, JetBrains_Mono, Dancing_Script, Anton } from "next/font/google";
 import "./globals.css";
 import DotGridBackground from "@/components/DotGridBackground";
 import { ThemeProvider } from "@/components/ThemeProvider";
-
-const jakarta = Plus_Jakarta_Sans({
-  variable: "--font-jakarta",
-  subsets: ["latin"],
-  weight: ["400", "500", "600", "700"],
-});
-
-/* ── Syne: bold architectural display font for headings ── */
-const syne = Syne({
-  variable: "--font-syne",
-  subsets: ["latin"],
-  weight: ["600", "700", "800"],
-});
-
-/* ── JetBrains Mono: crisp monospace for tags & technical details ── */
-const jetbrainsMono = JetBrains_Mono({
-  variable: "--font-jetbrains-mono",
-  subsets: ["latin"],
-  weight: ["400", "500", "600"],
-});
-
-/* ── Anton: bold condensed display font for the Hero title ── */
-const anton = Anton({
-  variable: "--font-anton",
-  subsets: ["latin"],
-  weight: "400",
-});
-
-/* ── Dancing Script: elegant cursive font for the logo ── */
-const dancingScript = Dancing_Script({
-  variable: "--font-dancing",
-  subsets: ["latin"],
-  weight: ["400", "500", "600", "700"],
-});
 
 export const metadata: Metadata = {
   title: "Amine Jhilel — Full-Stack Developer",
@@ -50,10 +15,19 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html
-      lang="fr"
-      className={`${jakarta.variable} ${syne.variable} ${jetbrainsMono.variable} ${dancingScript.variable} ${anton.variable} h-full antialiased`}
-    >
+    <html lang="fr" className="h-full antialiased">
+      <head>
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link
+          rel="preconnect"
+          href="https://fonts.gstatic.com"
+          crossOrigin="anonymous"
+        />
+        <link
+          rel="stylesheet"
+          href="https://fonts.googleapis.com/css2?family=Anton&family=Dancing+Script:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Syne:wght@600;700;800&display=swap"
+        />
+      </head>
       <body className="min-h-full flex flex-col">
         <ThemeProvider>
           <DotGridBackground>{children}</DotGridBackground>

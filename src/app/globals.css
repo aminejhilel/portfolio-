@@ -4,6 +4,11 @@
   --background: #000000;
   --foreground: #fff1f2;
   --accent: #dc2626;
+  --font-jakarta: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  --font-syne: "Syne", "Plus Jakarta Sans", sans-serif;
+  --font-jetbrains-mono: "JetBrains Mono", monospace;
+  --font-anton: "Anton", sans-serif;
+  --font-dancing: "Dancing Script", cursive;
 }
 
 html {

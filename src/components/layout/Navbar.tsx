@@ -1,6 +1,6 @@
 "use client";
 
-import { motion } from "framer-motion";
+import { motion, AnimatePresence } from "framer-motion";
 import Link from "next/link";
 import { useState, useEffect } from "react";
 import { Menu, X, Sun, Moon } from "lucide-react";
@@ -105,18 +105,31 @@ export default function Navbar() {
             </Link>
           ))}
           <div className="flex items-center gap-3 ml-2">
-            <button
+            <motion.button
               type="button"
               onClick={(e) => toggleTheme(e)}
               aria-label={isLight ? "Activer le mode sombre" : "Activer le mode clair"}
               title={isLight ? "Mode sombre" : "Mode clair"}
-              className="p-2 transition-transform duration-300 hover:scale-110 cursor-pointer bg-transparent border-0"
+              whileHover={{ scale: 1.15 }}
+              whileTap={{ scale: 0.88, rotate: 20 }}
+              className="p-2 cursor-pointer bg-transparent border-0 flex items-center justify-center"
               style={{
                 color: isLight ? "#dc2626" : "#fca5a5",
               }}
             >
-              {isLight ? <Moon size={18} /> : <Sun size={18} />}
-            </button>
+              <AnimatePresence mode="wait" initial={false}>
+                <motion.span
+                  key={isLight ? "moon" : "sun"}
+                  initial={{ opacity: 0, rotate: -90, scale: 0.5 }}
+                  animate={{ opacity: 1, rotate: 0, scale: 1 }}
+                  exit={{ opacity: 0, rotate: 90, scale: 0.5 }}
+                  transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
+                  className="inline-flex"
+                >
+                  {isLight ? <Moon size={18} /> : <Sun size={18} />}
+                </motion.span>
+              </AnimatePresence>
+            </motion.button>
             <a
               href="/cv_amine_jhilel.pdf"
               download="cv_amine_jhilel.pdf"
@@ -148,17 +161,29 @@ export default function Navbar() {
 
         {/* Mobile Menu & Theme Controls */}
         <div className="md:hidden flex items-center gap-2">
-          <button
+          <motion.button
             type="button"
             onClick={(e) => toggleTheme(e)}
             aria-label={isLight ? "Activer le mode sombre" : "Activer le mode clair"}
-            className="p-2 transition-transform duration-300 hover:scale-110 cursor-pointer bg-transparent border-0"
+            whileTap={{ scale: 0.88, rotate: 20 }}
+            className="p-2 cursor-pointer bg-transparent border-0 flex items-center justify-center"
             style={{
               color: isLight ? "#dc2626" : "#fca5a5",
             }}
           >
-            {isLight ? <Moon size={19} /> : <Sun size={19} />}
-          </button>
+            <AnimatePresence mode="wait" initial={false}>
+              <motion.span
+                key={isLight ? "moon-m" : "sun-m"}
+                initial={{ opacity: 0, rotate: -90, scale: 0.5 }}
+                animate={{ opacity: 1, rotate: 0, scale: 1 }}
+                exit={{ opacity: 0, rotate: 90, scale: 0.5 }}
+                transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
+                className="inline-flex"
+              >
+                {isLight ? <Moon size={19} /> : <Sun size={19} />}
+              </motion.span>
+            </AnimatePresence>
+          </motion.button>
           <button
             type="button"
             aria-label={isMobileMenuOpen ? "Fermer le menu" : "Ouvrir le menu"}

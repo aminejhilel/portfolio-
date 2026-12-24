@@ -84,6 +84,36 @@ export function ThemeProvider({ children }: { children: React.ReactNode }) {
       Math.max(y, window.innerHeight - y)
     );
 
+    // Expanding luminous wave ring from the toggle origin
+    const ring = document.createElement("span");
+    ring.setAttribute("aria-hidden", "true");
+    Object.assign(ring.style, {
+      position: "fixed",
+      left: `${x}px`,
+      top: `${y}px`,
+      width: "16px",
+      height: "16px",
+      marginLeft: "-8px",
+      marginTop: "-8px",
+      borderRadius: "9999px",
+      pointerEvents: "none",
+      zIndex: "10000",
+      border: next === "light"
+        ? "2px solid rgba(220, 38, 38, 0.75)"
+        : "2px solid rgba(248, 113, 113, 0.85)",
+      boxShadow: next === "light"
+        ? "0 0 28px rgba(220, 38, 38, 0.45)"
+        : "0 0 32px rgba(239, 68, 68, 0.55)",
+    });
+    document.body.appendChild(ring);
+    ring.animate(
+      [
+        { transform: "scale(1)", opacity: 0.9 },
+        { transform: `scale(${Math.ceil(endRadius / 8)})`, opacity: 0 },
+      ],
+      { duration: 700, easing: "cubic-bezier(0.22, 1, 0.36, 1)" }
+    ).onfinish = () => ring.remove();
+
     const transition = doc.startViewTransition(() => {
       flushSync(() => {
         applyTheme(next);
@@ -100,7 +130,7 @@ export function ThemeProvider({ children }: { children: React.ReactNode }) {
             ],
           },
           {
-            duration: 620,
+            duration: 700,
             easing: "cubic-bezier(0.22, 1, 0.36, 1)",
             pseudoElement: "::view-transition-new(root)",
           }

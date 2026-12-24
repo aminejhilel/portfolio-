@@ -151,7 +151,7 @@ export default function Hero() {
           />
           <WarpText
             text="AMINE JHILEL"
-            color={isLight ? "#0f172a" : "#ffffff"}
+            color={isLight ? "#dc2626" : "#ffffff"}
             fontSize="clamp(2.5rem, 10vw, 6.8rem)"
             fontWeight={400}
             fontFamily="var(--font-anton), sans-serif"
@@ -171,8 +171,8 @@ export default function Hero() {
         >
           <StrokeText
             text="FULL-STACK DEVELOPER  •  UI & UX DESIGNER"
-            strokeColor="#ef4444"
-            fillColor={isLight ? "#0f172a" : "#e4e4e7"}
+            strokeColor={isLight ? "#b91c1c" : "#ef4444"}
+            fillColor={isLight ? "#dc2626" : "#e4e4e7"}
             strokeWidth={1.1}
             drawDuration={1.8}
             fillDelay={0.15}

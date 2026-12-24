@@ -21,24 +21,53 @@ export default function Hero() {
       id="hero"
       className="relative min-h-screen w-full flex flex-col items-center justify-center overflow-hidden px-4 sm:px-6 pt-24 pb-20 sm:pt-28 sm:pb-20 transition-colors duration-300"
       style={{
-        background: isLight ? "#fef2f2" : "#030102",
+        background: isLight ? "#f8fafc" : "#030102",
         color: isLight ? "#0f172a" : "#ffffff",
       }}
     >
+      {/* Light Mode: Crisp architectural dot grid + subtle crimson aura */}
+      {isLight && (
+        <>
+          <div
+            className="absolute inset-0 pointer-events-none"
+            style={{
+              backgroundImage:
+                "radial-gradient(rgba(15, 23, 42, 0.09) 1px, transparent 1px)",
+              backgroundSize: "24px 24px",
+              maskImage:
+                "radial-gradient(ellipse 80% 70% at 50% 42%, #000 35%, transparent 100%)",
+              WebkitMaskImage:
+                "radial-gradient(ellipse 80% 70% at 50% 42%, #000 35%, transparent 100%)",
+            }}
+          />
+          <div
+            className="absolute inset-0 pointer-events-none"
+            style={{
+              background:
+                "radial-gradient(ellipse 65% 50% at 50% 34%, rgba(220, 38, 38, 0.09) 0%, rgba(244, 63, 94, 0.03) 48%, transparent 78%)",
+            }}
+          />
+        </>
+      )}
+
       {/* ParticleRays WebGL2 volumetric light & dust background */}
-      <div className="absolute inset-0 pointer-events-none">
+      <div
+        className={`absolute inset-0 pointer-events-none transition-opacity duration-500 ${
+          isLight ? "opacity-25" : "opacity-100"
+        }`}
+      >
         <ParticleRays
           color="#dc2626"
-          particleColor="#ff9270"
-          intensity={1.12}
+          particleColor={isLight ? "#dc2626" : "#ff9270"}
+          intensity={isLight ? 0.38 : 1.12}
           spread={1.15}
           length={1.08}
           originX={0.5}
           rayCount={12}
-          particleCount={16500}
+          particleCount={isLight ? 4500 : 16500}
           particleSize={1}
           speed={0.9}
-          sparkle={1.15}
+          sparkle={isLight ? 0.6 : 1.15}
           hoverRadius={0.18}
           rippleStrength={1}
           intro={true}
@@ -51,7 +80,7 @@ export default function Hero() {
         className="absolute inset-0 pointer-events-none"
         style={{
           background: isLight
-            ? "radial-gradient(ellipse 75% 60% at 50% 42%, rgba(255,255,255,0.45) 20%, rgba(248,250,252,0.85) 100%)"
+            ? "radial-gradient(ellipse 75% 60% at 50% 42%, transparent 30%, rgba(248,250,252,0.75) 100%)"
             : "radial-gradient(ellipse 75% 60% at 50% 42%, transparent 25%, rgba(0,0,0,0.78) 100%)",
         }}
       />

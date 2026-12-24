@@ -116,6 +116,8 @@ html[data-theme="light"] section .text-gray-400 {
 
 html[data-theme="light"] a[class*="bg-["],
 html[data-theme="light"] button[class*="bg-["],
+html[data-theme="light"] [class*="from-red-"].text-white,
+html[data-theme="light"] [class*="from-red-"] .text-white,
 html[data-theme="light"] .bg-red-600,
 html[data-theme="light"] .bg-red-700,
 html[data-theme="light"] .bg-red-800 {

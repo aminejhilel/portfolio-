@@ -274,9 +274,10 @@ export default function StackCards() {
                   setActiveCategory(cat.id);
                   setCurrentIndex(0);
                 }}
-                className={`relative px-3.5 py-1.5 rounded-[4px] text-xs font-semibold tracking-wide shrink-0 ${
-                  isActive ? "text-white" : "text-slate-400"
-                }`}
+                className="relative px-3.5 py-1.5 rounded-[4px] text-xs font-semibold tracking-wide shrink-0 cursor-pointer"
+                style={{
+                  color: isActive ? "#ffffff" : isLight ? "#475569" : "#94a3b8",
+                }}
               >
                 {isActive && (
                   <motion.div
@@ -298,22 +299,38 @@ export default function StackCards() {
         <div className="flex items-center gap-1 bg-[#050507] p-1 rounded-[4px] border border-white/10 shrink-0">
           <button
             onClick={() => setViewMode("orb")}
-            className={`flex items-center gap-1.5 px-3 py-1.5 rounded-[4px] text-xs font-semibold ${
+            className={`flex items-center gap-1.5 px-3 py-1.5 rounded-[4px] text-xs font-semibold cursor-pointer ${
               viewMode === "orb"
-                ? "bg-gradient-to-r from-red-700 to-rose-700 text-white shadow-sm shadow-red-500/25 border border-red-400/30"
-                : "text-slate-400"
+                ? "bg-gradient-to-r from-red-700 to-rose-700 shadow-sm shadow-red-500/25 border border-red-400/30"
+                : ""
             }`}
+            style={{
+              color:
+                viewMode === "orb"
+                  ? "#ffffff"
+                  : isLight
+                  ? "#475569"
+                  : "#94a3b8",
+            }}
           >
             <Orbit className="w-3.5 h-3.5" />
             <span>Circular Gallery</span>
           </button>
           <button
             onClick={() => setViewMode("grid")}
-            className={`flex items-center gap-1.5 px-3 py-1.5 rounded-[4px] text-xs font-semibold ${
+            className={`flex items-center gap-1.5 px-3 py-1.5 rounded-[4px] text-xs font-semibold cursor-pointer ${
               viewMode === "grid"
-                ? "bg-gradient-to-r from-red-700 to-rose-700 text-white shadow-sm shadow-red-500/25 border border-red-400/30"
-                : "text-slate-400"
+                ? "bg-gradient-to-r from-red-700 to-rose-700 shadow-sm shadow-red-500/25 border border-red-400/30"
+                : ""
             }`}
+            style={{
+              color:
+                viewMode === "grid"
+                  ? "#ffffff"
+                  : isLight
+                  ? "#475569"
+                  : "#94a3b8",
+            }}
           >
             <Grid className="w-3.5 h-3.5" />
             <span>Grille Pro</span>

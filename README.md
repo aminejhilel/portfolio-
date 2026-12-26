@@ -8,7 +8,7 @@ Ce projet met en valeur mes compétences en tant que **Développeur Full-Stack &
 ##  Aperçu
 ************************
 
-<img width="1917" height="891" alt="image" src="https://github.com/user-attachments/assets/4ec7c423-ea28-492d-9321-91d615722b26" />
+<img width="1917" height="901" alt="image" src="https://github.com/user-attachments/assets/f427b71c-7af1-4b07-a640-0520609d9a52" />
 *****************************************************************************************************************************
 <img width="1237" height="827" alt="image" src="https://github.com/user-attachments/assets/e0e4403f-19b0-4234-a7b1-20d2402a66da" />
 ****************************************************************************************************************************
